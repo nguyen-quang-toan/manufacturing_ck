@@ -1,0 +1,2684 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Giữa Kỳ: Manufacturing Processes (104 Câu)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* Style cho từ khóa chuyên ngành được gạch chân */
+        .show-keywords u.kw {
+            text-decoration: underline;
+            text-decoration-color: #2563eb;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+            background-color: #eff6ff;
+            color: #1e40af;
+            padding: 0 3px;
+            border-radius: 3px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .hide-keywords u.kw {
+            text-decoration: none;
+            background-color: transparent;
+            color: inherit;
+            font-weight: inherit;
+        }
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 sm:px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white font-bold text-lg shadow-sm">
+                    MP
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">
+                        Ôn Tập Giữa Kỳ: Manufacturing Processes
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500">
+                        Đã đánh số lại chuẩn (Câu 1 – Câu 104) • Gạch chân từ khóa chuyên ngành • Trắc nghiệm ôn bài
+                    </p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="flex bg-slate-100 p-1 rounded-xl border border-slate-200 self-start md:self-auto w-full md:w-auto">
+                <button onclick="switchTab('study')" id="tab-btn-study" class="flex-1 md:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-blue-600 shadow-sm">
+                    📖 Danh sách & Từ khóa
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="flex-1 md:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                    🎯 Luyện từng câu
+                </button>
+                <button onclick="switchTab('exam')" id="tab-btn-exam" class="flex-1 md:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+                    ⏱️ Thi thử (104 câu)
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:px-6">
+
+        <!-- Info Banner -->
+        <div id="info-banner" class="mb-5 bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start justify-between gap-3 text-sm text-amber-900 shadow-sm">
+            <div class="flex gap-3">
+                <span class="text-xl leading-none mt-0.5">💡</span>
+                <div>
+                    <p class="font-semibold text-amber-950">Đã cập nhật đầy đủ 104 câu hỏi từ file mới!</p>
+                    <p class="text-amber-800 mt-0.5 leading-relaxed">
+                        Toàn bộ <strong>104 câu hỏi</strong> (bao gồm thêm Ren & Tạo hình, Phay, Chế độ cắt & Lực cắt, Khoan, Doa/Tiện lỗ) đã được đánh số liên tục từ 1 đến 104, gạch chân dưới các <u>từ khóa chuyên ngành</u> và <strong><span class="text-red-600">tô đỏ đáp án đúng</span></strong>. Bạn có thể bấm <strong>"Sửa đáp án đỏ"</strong> ở góc mỗi câu để tùy chỉnh nếu cần.
+                    </p>
+                </div>
+            </div>
+            <button onclick="document.getElementById('info-banner').classList.add('hidden')" class="text-amber-600 hover:text-amber-900 font-bold px-2 py-1 rounded-lg hover:bg-amber-100">
+                ✕
+            </button>
+        </div>
+
+        <!-- ================= TAB 1: DANH SÁCH & TỪ KHÓA ================= -->
+        <section id="tab-study" class="space-y-5">
+            <!-- Control Bar -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <!-- Search & Category Filter -->
+                    <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
+                        <div class="relative flex-1">
+                            <input type="text" id="search-input" oninput="renderStudyList()" placeholder="Tìm câu hỏi, từ khóa tiếng Anh hoặc nghĩa tiếng Việt..." class="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                            <span class="absolute left-3 top-2.5 text-slate-400 text-sm">🔍</span>
+                        </div>
+                        <select id="category-filter" onchange="renderStudyList()" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="all">Tất cả 11 chủ đề (104 câu)</option>
+                            <option value="1">Chủ đề 1: Phân loại quá trình chế tạo (Câu 1 - 8)</option>
+                            <option value="2">Chủ đề 2: Dụng cụ gia công nguội (Câu 9 - 11)</option>
+                            <option value="3">Chủ đề 3: Máy tiện vạn năng - Centre Lathe (Câu 12 - 23)</option>
+                            <option value="4">Chủ đề 4: Vật liệu dụng cụ cắt (Câu 24 - 32)</option>
+                            <option value="5">Chủ đề 5: Tuổi bền & Mòn dao (Câu 33 - 38)</option>
+                            <option value="6">Chủ đề 6: Tra bảng & Tính toán tốc độ tiện (Câu 39 - 46)</option>
+                            <option value="7">Chủ đề 7: Ren & Gia công biến dạng (Câu 47 - 56)</option>
+                            <option value="8">Chủ đề 8: Gia công Phay & Dao phay (Câu 57 - 70)</option>
+                            <option value="9">Chủ đề 9: Chế độ cắt, Lực cắt & Độ nhám (Câu 71 - 76)</option>
+                            <option value="10">Chủ đề 10: Nguyên công Khoan & Mũi khoan (Câu 77 - 96)</option>
+                            <option value="11">Chủ đề 11: Nguyên công Doa/Tiện lỗ - Boring (Câu 97 - 104)</option>
+                        </select>
+                    </div>
+
+                    <!-- Copy & Reset Actions -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="copyFormattedDocument()" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+                            <span>📋</span> Copy toàn bộ 104 câu (đã đánh số & gạch chân)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Toggles -->
+                <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+                    <div class="flex flex-wrap items-center gap-4">
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" id="toggle-underline" checked onchange="renderStudyList()" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500">
+                            <span class="font-medium text-slate-700">Gạch chân <u>từ chuyên ngành</u></span>
+                        </label>
+
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" id="toggle-red-answer" checked onchange="renderStudyList()" class="w-4 h-4 rounded text-red-600 focus:ring-red-500">
+                            <span class="font-medium text-slate-700">Hiện <span class="text-red-600 font-bold">Đáp án tô đỏ</span></span>
+                        </label>
+
+                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                            <input type="checkbox" id="toggle-explanation" checked onchange="renderStudyList()" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+                            <span class="font-medium text-slate-700">Hiện giải nghĩa từ khóa (Tiếng Việt)</span>
+                        </label>
+                    </div>
+
+                    <div id="study-count-badge" class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+                        Đang hiển thị: 104 / 104 câu
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study Questions Container -->
+            <div id="study-list-container" class="space-y-4 show-keywords"></div>
+        </section>
+
+        <!-- ================= TAB 2: LUYỆN TẬP TỪNG CÂU (QUIZ / FLASHCARD) ================= -->
+        <section id="tab-quiz" class="hidden space-y-5">
+            <!-- Quiz Controls -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <select id="quiz-category-select" onchange="initQuizSession()" class="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="all">Luyện tất cả 104 câu</option>
+                        <option value="1">Chủ đề 1: Phân loại quá trình chế tạo (8 câu)</option>
+                        <option value="2">Chủ đề 2: Dụng cụ gia công nguội (3 câu)</option>
+                        <option value="3">Chủ đề 3: Máy tiện vạn năng - Centre Lathe (12 câu)</option>
+                        <option value="4">Chủ đề 4: Vật liệu dụng cụ cắt (9 câu)</option>
+                        <option value="5">Chủ đề 5: Tuổi bền & Mòn dao (6 câu)</option>
+                        <option value="6">Chủ đề 6: Tra bảng & Tính tốc độ tiện (8 câu)</option>
+                        <option value="7">Chủ đề 7: Ren & Gia công biến dạng (10 câu)</option>
+                        <option value="8">Chủ đề 8: Gia công Phay & Dao phay (14 câu)</option>
+                        <option value="9">Chủ đề 9: Chế độ cắt, Lực cắt & Độ nhám (6 câu)</option>
+                        <option value="10">Chủ đề 10: Nguyên công Khoan & Mũi khoan (20 câu)</option>
+                        <option value="11">Chủ đề 11: Nguyên công Doa/Tiện lỗ - Boring (8 câu)</option>
+                    </select>
+
+                    <button onclick="shuffleQuizSession()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
+                        🔀 Trộn ngẫu nhiên
+                    </button>
+
+                    <button onclick="initQuizSession()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
+                        🔄 Làm lại từ đầu
+                    </button>
+
+                    <button id="btn-retry-wrong" onclick="retryWrongQuizQuestions()" class="hidden px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs sm:text-sm font-semibold transition">
+                        ⚠️ Ôn lại câu vừa sai (<span id="wrong-count-num">0</span>)
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs sm:text-sm text-slate-600 bg-blue-50 border border-blue-200 px-3.5 py-2 rounded-xl">
+                    <span>🔒</span>
+                    <span class="font-medium text-blue-900">Từ khóa gạch chân & giải thích sẽ tự động hiện ra <strong>sau khi bạn chọn đáp án</strong></span>
+                </div>
+            </div>
+
+            <!-- Progress & Stats Bar -->
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-xs sm:text-sm font-semibold">
+                    <span id="quiz-progress-text" class="text-slate-700">Câu 1 / 46</span>
+                    <div class="flex items-center gap-3">
+                        <span class="text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">✓ Đúng: <strong id="quiz-score-correct">0</strong></span>
+                        <span class="text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200">✕ Sai: <strong id="quiz-score-wrong">0</strong></span>
+                    </div>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-blue-600 transition-all duration-300" style="width: 2%;"></div>
+                </div>
+
+                <!-- Question Grid Navigator -->
+                <div class="mt-3 pt-3 border-t border-slate-100">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium text-slate-500">Chuyển nhanh đến câu:</span>
+                        <button onclick="document.getElementById('quiz-nav-grid').classList.toggle('hidden')" class="text-xs font-semibold text-blue-600 hover:underline">
+                            Ẩn/Hiện bảng số câu
+                        </button>
+                    </div>
+                    <div id="quiz-nav-grid" class="flex flex-wrap gap-1.5"></div>
+                </div>
+            </div>
+
+            <!-- Active Quiz Question Card -->
+            <div id="quiz-card-container" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7"></div>
+        </section>
+
+        <!-- ================= TAB 3: THI THỬ (EXAM MODE) ================= -->
+        <section id="tab-exam" class="hidden space-y-5">
+            <!-- Exam Header Bar -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 sticky top-16 z-20">
+                <div>
+                    <h2 class="text-base sm:text-lg font-bold text-slate-900">Đề Thi Thử Manufacturing Processes</h2>
+                    <p id="exam-status-subtitle" class="text-xs sm:text-sm text-slate-500">Chọn cấu hình đề và bắt đầu làm bài để kiểm tra mức độ nhớ bài của bạn.</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <div id="exam-timer-box" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-mono text-sm sm:text-base font-bold flex items-center gap-2">
+                        <span>⏱️</span>
+                        <span id="exam-timer-display">45:00</span>
+                    </div>
+
+                    <select id="exam-count-select" onchange="startNewExam()" class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-700">
+                        <option value="104">Đề đầy đủ: Tất cả 104 câu (90 phút)</option>
+                        <option value="50">Đề chuẩn: Ngẫu nhiên 50 câu (45 phút)</option>
+                        <option value="25">Đề nhanh: Ngẫu nhiên 25 câu (25 phút)</option>
+                    </select>
+
+                    <button onclick="startNewExam()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
+                        🔄 Tạo đề mới
+                    </button>
+
+                    <button id="btn-submit-exam" onclick="submitExam()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                        📤 Nộp bài & Chấm điểm
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exam Result Summary (Hidden until submitted) -->
+            <div id="exam-result-banner" class="hidden bg-white rounded-2xl border-2 border-blue-500 p-5 sm:p-6 shadow-md"></div>
+
+            <!-- Exam Questions List -->
+            <div id="exam-questions-container" class="space-y-4"></div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 transition-all">
+        <span id="toast-icon">✅</span>
+        <span id="toast-message">Đã sao chép!</span>
+    </div>
+
+    <script>
+        // ============================================================================
+        // DỮ LIỆU 104 CÂU HỎI ĐÃ ĐÁNH LẠI SỐ THỨ TỰ (1 -> 104) & GẠCH CHÂN TỪ CHUYÊN NGÀNH
+        // ============================================================================
+        const defaultQuestionsData = [
+            // --- CHỦ ĐỀ 1: PHÂN LOẠI QUÁ TRÌNH CHẾ TẠO (Câu 1 - 8) ---
+            {
+                id: 1,
+                oldRef: "Câu 1 - Phần 1",
+                part: 1,
+                partName: "Chủ đề 1: Phân loại quá trình chế tạo (Manufacturing Processes)",
+                questionHtml: "Which manufacturing process includes the <u class='kw'>powder metallurgy</u>?",
+                options: [
+                    "Forging",
+                    "<u class='kw'>Forming and shaping</u>",
+                    "Drilling",
+                    "Joining"
+                ],
+                correctIndex: 1,
+                keywordsVi: "powder metallurgy (luyện kim bột), Forming and shaping (gia công biến dạng và tạo hình).",
+                explanationVi: "Luyện kim bột (Powder metallurgy) thuộc nhóm quá trình tạo hình và định hình phôi (Forming and shaping processes)."
+            },
+            {
+                id: 2,
+                oldRef: "Câu 2 - Phần 1",
+                part: 1,
+                partName: "Chủ đề 1: Phân loại quá trình chế tạo (Manufacturing Processes)",
+                questionHtml: "Does <u class='kw'>casting</u> include <u class='kw'>grinding</u> process ?",
+                options: [
+                    "True",
+                    "<u class='kw'>False</u>"
+                ],
+                correctIndex: 1,
+                keywordsVi: "casting (đúc), grinding (mài - thuộc gia công cắt gọt/tinh).",
+                explanationVi: "Sai (False). Đúc (Casting) là quá trình tạo phôi từ kim loại lỏng, còn Mài (Grinding) là gia công cắt gọt bằng hạt mài."
+            },
+            {
+                id: 3,
+                oldRef: "Câu 3 - Phần 1",
+                part: 1,
+                partName: "Chủ đề 1: Phân loại quá trình chế tạo (Manufacturing Processes)",
+                questionHtml: "Which of the following is included in <u class='kw'>machining process</u>?",
+                options: [
+                    "Extrusion",
+                    "Welding",
+                    "<u class='kw'>Drilling</u>",
+                    "Coating"
+                ],
+                correctIndex: 2,
+                keywordsVi: "machining process (gia công cắt gọt/cơ khí), Drilling (khoan).",
+                explanationVi: "Drilling (Khoan) là gia công cắt gọt có phoi. Extrusion là ép đùn, Welding là hàn, Coating là phủ bề mặt."
+            },
+            {
+                id: 4,
+                oldRef: "Câu 4 - Phần 1",
+                part: 1,
+                partName: "Chủ đề 1: Phân loại quá trình chế tạo (Manufacturing Processes)",
+                questionHtml: "Which of the following is the type of <u class='kw'>permanent joining</u> process?",
+                options: [
+                    "Welding",
+                    "Riveting",
+                    "<u class='kw'>Both Welding and riveting</u>",
+                    "None of the mentioned"
+                ],
+                correctIndex: 2,
+                keywordsVi: "permanent joining (mối ghép cố định/không tháo được), Welding (hàn), riveting (tán đinh).",
+                explanationVi: "Cả Hàn (Welding) và Tán đinh (Riveting) đều tạo ra mối ghép cố định không thể tháo rời mà không phá hủy liên kết."
+            },
+            {
+                id: 5,
+                oldRef: "Câu 5 - Phần 1",
+                part: 1,
+                partName: "Chủ đề 1: Phân loại quá trình chế tạo (Manufacturing Processes)",
+                questionHtml: "In………type of manufacturing process, <u class='kw'>material is wasted</u>. It is in the form of <u class='kw'>chips</u>.",
+                options: [
+                    "<u class='kw'>Machining process</u>",
+                    "Casting process",
+                    "Joining process",
+                    "Bending process"
+                ],
+                correctIndex: 0,
+                keywordsVi: "material is wasted (vật liệu bị loại bỏ), chips (phoi).",
+                explanationVi: "Trong gia công cắt gọt (Machining process), lớp lượng dư vật liệu bị hớt đi dưới dạng phoi (chips)."
+            },
+            {
+                id: 6,
+                oldRef: "Câu 6 - Phần 1",
+                part: 1,
+                partName: "Chủ đề 1: Phân loại quá trình chế tạo (Manufacturing Processes)",
+                questionHtml: "Which of the following is <u class='kw'>not</u> the type of <u class='kw'>primary processes</u> ?",
+                options: [
+                    "Casting",
+                    "Powder metallurgy",
+                    "<u class='kw'>Turning</u>",
+                    "None of the mentioned"
+                ],
+                correctIndex: 2,
+                keywordsVi: "primary processes (quá trình tạo hình sơ cấp/tạo phôi), Turning (tiện - thuộc quá trình thứ cấp).",
+                explanationVi: "Casting (Đúc) và Powder metallurgy (Luyện kim bột) là tạo phôi sơ cấp; Turning (Tiện) là gia công cắt gọt thứ cấp."
+            },
+            {
+                id: 7,
+                oldRef: "Câu 7 - Phần 1",
+                part: 1,
+                partName: "Chủ đề 1: Phân loại quá trình chế tạo (Manufacturing Processes)",
+                questionHtml: "Which of the following is the type of <u class='kw'>primary processes</u> ?",
+                options: [
+                    "Grinding",
+                    "Milling",
+                    "Turning",
+                    "<u class='kw'>Forging</u>"
+                ],
+                correctIndex: 3,
+                keywordsVi: "primary processes (quá trình tạo hình sơ cấp), Forging (rèn/dập).",
+                explanationVi: "Forging (Rèn/dập) là quá trình tạo hình sơ cấp. Grinding, Milling, Turning là gia công cắt gọt thứ cấp."
+            },
+            {
+                id: 8,
+                oldRef: "Câu 8 - Phần 1",
+                part: 1,
+                partName: "Chủ đề 1: Phân loại quá trình chế tạo (Manufacturing Processes)",
+                questionHtml: "Which of the following is the type of <u class='kw'>secondary processes</u> ?",
+                options: [
+                    "Gas cutting",
+                    "Casting",
+                    "<u class='kw'>Threading</u>",
+                    "Forging"
+                ],
+                correctIndex: 2,
+                keywordsVi: "secondary processes (quá trình gia công thứ cấp/cắt gọt), Threading (tiện/cắt ren).",
+                explanationVi: "Threading (Gia công ren) là nguyên công gia công cắt gọt thứ cấp để tạo hình chi tiết hoàn chỉnh."
+            },
+
+            // --- CHỦ ĐỀ 2: DỤNG CỤ GIA CÔNG NGUỘI (Câu 9 - 11) ---
+            {
+                id: 9,
+                oldRef: "Câu 6 - Phần 2",
+                part: 2,
+                partName: "Chủ đề 2: Dụng cụ gia công nguội (Hand Tools - Benchwork)",
+                questionHtml: "<u class='kw'>Scrapers</u> are used for....................",
+                options: [
+                    "<u class='kw'>Removing metal from surfaces in form of thin slices</u>.",
+                    "Cut and smooth or fit metal parts.",
+                    "Cutting and chipping the workpiece.",
+                    "None of the above."
+                ],
+                correctIndex: 0,
+                keywordsVi: "Scrapers (dụng cụ cạo nguội), thin slices (lớp phoi/lát cực mỏng).",
+                explanationVi: "Dao cạo nguội (Scrapers) dùng để hớt lớp kim loại rất mỏng (thin slices) nhằm tạo độ phẳng cao cho băng máy, bạc trượt."
+            },
+            {
+                id: 10,
+                oldRef: "Câu 7 - Phần 2",
+                part: 2,
+                partName: "Chủ đề 2: Dụng cụ gia công nguội (Hand Tools - Benchwork)",
+                questionHtml: "<u class='kw'>Files</u> are used for....................",
+                options: [
+                    "Removing metal from surfaces in form of thin slices.",
+                    "<u class='kw'>Cut and smooth or fit metal parts</u>.",
+                    "Cutting and chipping the workpiece.",
+                    "None of the above"
+                ],
+                correctIndex: 1,
+                keywordsVi: "Files (dũa), smooth or fit metal parts (làm nhẵn và lắp ghép chính xác).",
+                explanationVi: "Dũa (Files) dùng để cắt gọt nhẹ, làm nhẵn mịn (smooth) và chỉnh sửa vừa khít (fit) các chi tiết kim loại."
+            },
+            {
+                id: 11,
+                oldRef: "Câu 8 - Phần 2",
+                part: 2,
+                partName: "Chủ đề 2: Dụng cụ gia công nguội (Hand Tools - Benchwork)",
+                questionHtml: "<u class='kw'>Chisels</u> are used for....................",
+                options: [
+                    "Removing metal from surfaces in form of thin slices.",
+                    "Cut and smooth or fit metal parts.",
+                    "<u class='kw'>Cutting and chipping the workpiece</u>.",
+                    "None of the above."
+                ],
+                correctIndex: 2,
+                keywordsVi: "Chisels (đục nguội), Cutting and chipping (chặt và đục phoi).",
+                explanationVi: "Đục nguội (Chisels) dùng với búa để chặt cắt (cutting) hoặc đục bóc lớp kim loại dư (chipping)."
+            },
+
+            // --- CHỦ ĐỀ 3: MÁY TIỆN VẠN NĂNG - CENTRE LATHE (Câu 12 - 23) ---
+            {
+                id: 12,
+                oldRef: "Câu 1 - Phần 3",
+                part: 3,
+                partName: "Chủ đề 3: Máy tiện vạn năng (Centre Lathe & Components)",
+                questionHtml: "<u class='kw'>Lathe bed</u> is usually made of..............",
+                options: [
+                    "Structural steel",
+                    "<u class='kw'>Cast iron</u>",
+                    "Stainless steel",
+                    "All of the above."
+                ],
+                correctIndex: 1,
+                keywordsVi: "Lathe bed (thân/băng máy tiện), Cast iron (gang xám - giảm rung động tốt).",
+                explanationVi: "Thân băng máy tiện (Lathe bed) thường đúc bằng gang (Cast iron) nhờ khả năng dập tắt rung động cao và chịu mài mòn tốt."
+            },
+            {
+                id: 13,
+                oldRef: "Câu 2 - Phần 3",
+                part: 3,
+                partName: "Chủ đề 3: Máy tiện vạn năng (Centre Lathe & Components)",
+                questionHtml: "Which of the following is <u class='kw'>not</u> a part of <u class='kw'>carriage</u> of the centre lathe?",
+                options: [
+                    "<u class='kw'>Automatic mode</u>",
+                    "Handle Lengthwise",
+                    "Tool post",
+                    "None of the above."
+                ],
+                correctIndex: 0,
+                keywordsVi: "carriage (bàn xe dao), Automatic mode (chế độ tự động - không phải bộ phận cơ khí).",
+                explanationVi: "Automatic mode chỉ là chế độ vận hành, không phải chi tiết cơ khí cấu thành bàn xe dao (Carriage)."
+            },
+            {
+                id: 14,
+                oldRef: "Câu 3 - Phần 3",
+                part: 3,
+                partName: "Chủ đề 3: Máy tiện vạn năng (Centre Lathe & Components)",
+                questionHtml: "Which of the following is a part of <u class='kw'>Tail stock</u> of the centre lathe?",
+                options: [
+                    "Handle Lengthwise",
+                    "<u class='kw'>Centre spindle</u>",
+                    "Cross slide",
+                    "Chuck."
+                ],
+                correctIndex: 1,
+                keywordsVi: "Tail stock (ụ động), Centre spindle (trục nòng ụ động).",
+                explanationVi: "Centre spindle (nòng ụ động) nằm trong ụ động (Tailstock) để gá mũi tâm hoặc mũi khoan."
+            },
+            {
+                id: 15,
+                oldRef: "Câu 4 - Phần 3",
+                part: 3,
+                partName: "Chủ đề 3: Máy tiện vạn năng (Centre Lathe & Components)",
+                hasTailstockDiagram: true,
+                questionHtml: "Consider the following diagram of <u class='kw'>tailstock</u>, The part shown in <u class='kw'>blue color</u> in the below diagram is called as",
+                options: [
+                    "Tailstock clamping lever",
+                    "<u class='kw'>Tailstock spindle</u>",
+                    "Cross slide",
+                    "Barrel lock."
+                ],
+                correctIndex: 1,
+                keywordsVi: "tailstock (ụ động), blue color (chi tiết tô màu xanh dương) → Tailstock spindle (nòng ụ động).",
+                explanationVi: "Trên sơ đồ cấu tạo ụ động (Tailstock), chi tiết hình trụ trượt ra vào được tô màu xanh dương chính là Tailstock spindle (nòng ụ động)."
+            },
+            {
+                id: 16,
+                oldRef: "Câu 5 - Phần 3",
+                part: 3,
+                partName: "Chủ đề 3: Máy tiện vạn năng (Centre Lathe & Components)",
+                questionHtml: "The centre lathes <u class='kw'>receive their power</u> through",
+                options: [
+                    "<u class='kw'>Headstock</u>",
+                    "Tailstock",
+                    "Both a. and b.",
+                    "None of the above"
+                ],
+                correctIndex: 0,
+                keywordsVi: "receive their power (nhận truyền động/công suất), Headstock (ụ đứng/ụ trục chính).",
+                explanationVi: "Máy tiện nhận truyền động công suất chính từ động cơ thông qua hộp tốc độ đặt tại Headstock (ụ đứng)."
+            },
+            {
+                id: 17,
+                oldRef: "Câu 6 - Phần 3",
+                part: 3,
+                partName: "Chủ đề 3: Máy tiện vạn năng (Centre Lathe & Components)",
+                questionHtml: "The <u class='kw'>foundation</u> of the centre lathe is called as",
+                options: [
+                    "Carriage",
+                    "Tailstock",
+                    "Tool post",
+                    "<u class='kw'>Bed</u>"
+                ],
+                correctIndex: 3,
+                keywordsVi: "foundation (nền móng/khung bệ), Bed (thân/băng máy).",
+                explanationVi: "Bed (Băng máy) là khung bệ cơ sở nâng đỡ tất cả các cụm bộ phận chính của máy tiện."
+            },
+            {
+                id: 18,
+                oldRef: "Câu 7 - Phần 3",
+                part: 3,
+                partName: "Chủ đề 3: Máy tiện vạn năng (Centre Lathe & Components)",
+                questionHtml: "Which of the following options best describes the <u class='kw'>centre lathes</u>?",
+                options: [
+                    "Machining machines",
+                    "<u class='kw'>Turning machines</u>",
+                    "Shaping machines",
+                    "None of the above"
+                ],
+                correctIndex: 1,
+                keywordsVi: "centre lathes (máy tiện vạn năng/tiện tâm), Turning machines (máy tiện).",
+                explanationVi: "Centre lathes được xếp vào nhóm máy tiện (Turning machines)."
+            },
+            {
+                id: 19,
+                oldRef: "Câu 8 - Phần 3",
+                part: 3,
+                partName: "Chủ đề 3: Máy tiện vạn năng (Centre Lathe & Components)",
+                questionHtml: "<u class='kw'>End of the work piece</u> can be <u class='kw'>supported</u> by using",
+                options: [
+                    "Headstock",
+                    "<u class='kw'>Tailstock</u>",
+                    "Tool Post",
+                    "None of the above"
+                ],
+                correctIndex: 1,
+                keywordsVi: "End of the work piece (đầu tự do của phôi), supported (chống tâm đỡ), Tailstock (ụ động).",
+                explanationVi: "Đầu tự do của phôi dài được chống tâm đỡ bằng ụ động (Tailstock)."
+            },
+            {
+                id: 20,
+                oldRef: "Câu 9 - Phần 3",
+                part: 3,
+                partName: "Chủ đề 3: Máy tiện vạn năng (Centre Lathe & Components)",
+                questionHtml: "Which of the following arrangement is used in the <u class='kw'>movement of carriage along the ways</u>?",
+                options: [
+                    "<u class='kw'>Rack and pinion</u>",
+                    "Spindle mechanism",
+                    "Crank and slotted lever mechanism",
+                    "None of the above"
+                ],
+                correctIndex: 0,
+                keywordsVi: "movement of carriage along the ways (chuyển động dọc băng máy của bàn xe dao), Rack and pinion (bánh răng - thanh răng).",
+                explanationVi: "Bàn xe dao di chuyển dọc theo sống trượt băng máy nhờ cơ cấu bánh răng ăn khớp thanh răng (Rack and pinion)."
+            },
+            {
+                id: 21,
+                oldRef: "Câu 10 - Phần 3",
+                part: 3,
+                partName: "Chủ đề 3: Máy tiện vạn năng (Centre Lathe & Components)",
+                questionHtml: "Which of the following have a <u class='kw'>live centre</u>?",
+                options: [
+                    "<u class='kw'>Tailstock</u>",
+                    "Headstock",
+                    "Tool Post",
+                    "None of the above"
+                ],
+                correctIndex: 0,
+                keywordsVi: "live centre (mũi chống tâm quay), Tailstock (ụ động).",
+                explanationVi: "Mũi tâm chống quay (live centre - có ổ bi bên trong) được lắp vào nòng ụ động (Tailstock) để đỡ phôi quay tốc độ cao."
+            },
+            {
+                id: 22,
+                oldRef: "Câu 11 - Phần 3",
+                part: 3,
+                partName: "Chủ đề 3: Máy tiện vạn năng (Centre Lathe & Components)",
+                questionHtml: "Which of the following part of lathe move in a direction <u class='kw'>normal to the axis of spindle</u>?",
+                options: [
+                    "<u class='kw'>Cross slide</u>",
+                    "Carriage",
+                    "Tool Post",
+                    "None of the above"
+                ],
+                correctIndex: 0,
+                keywordsVi: "normal to the axis of spindle (vuông góc với đường tâm trục chính), Cross slide (bàn trượt ngang).",
+                explanationVi: "Cross slide (bàn trượt ngang) di chuyển theo phương hướng kính vuông góc với tâm trục chính."
+            },
+            {
+                id: 23,
+                oldRef: "Câu 12 - Phần 3",
+                part: 3,
+                partName: "Chủ đề 3: Máy tiện vạn năng (Centre Lathe & Components)",
+                questionHtml: "Which of the following serves as a <u class='kw'>housing for driving pulley, and back gears</u>?",
+                options: [
+                    "Tailstock",
+                    "<u class='kw'>Headstock</u>",
+                    "Tool Post",
+                    "None of the above"
+                ],
+                correctIndex: 1,
+                keywordsVi: "housing for driving pulley, and back gears (hộp chứa puly dẫn động và bánh răng truyền), Headstock (ụ trục chính).",
+                explanationVi: "Headstock (ụ đứng) là vỏ hộp chứa trục chính, puly đai và bộ bánh răng truyền tốc độ."
+            },
+
+            // --- CHỦ ĐỀ 4: VẬT LIỆU DỤNG CỤ CẮT (Câu 24 - 32) ---
+            {
+                id: 24,
+                oldRef: "Câu 1 - Phần 4",
+                part: 4,
+                partName: "Chủ đề 4: Vật liệu dụng cụ cắt (Cutting Tool Materials)",
+                questionHtml: "Which of the following tools is most suitable for <u class='kw'>very hard and brittle material</u>?",
+                options: [
+                    "HSS",
+                    "Cast-cobalt alloy",
+                    "<u class='kw'>Carbides</u>",
+                    "None of the mentioned"
+                ],
+                correctIndex: 2,
+                keywordsVi: "very hard and brittle material (vật liệu rất cứng và giòn), Carbides (hợp kim cứng).",
+                explanationVi: "Carbides (hợp kim cứng) có độ cứng và tính chống mài mòn vượt trội so với HSS và hợp kim đúc Cobalt để cắt vật liệu cứng giòn."
+            },
+            {
+                id: 25,
+                oldRef: "Câu 2 - Phần 4",
+                part: 4,
+                partName: "Chủ đề 4: Vật liệu dụng cụ cắt (Cutting Tool Materials)",
+                questionHtml: "Which of the following material can be used for <u class='kw'>coating on tools</u>?",
+                options: [
+                    "HSS",
+                    "<u class='kw'>TiCN</u>",
+                    "WC",
+                    "CBN"
+                ],
+                correctIndex: 1,
+                keywordsVi: "coating on tools (lớp phủ dụng cụ cắt), TiCN (Titanium Carbonitride).",
+                explanationVi: "TiCN (Titanium Carbonitride) là vật liệu phủ bề mặt dao cắt rất phổ biến giúp tăng độ cứng và giảm ma sát."
+            },
+            {
+                id: 26,
+                oldRef: "Câu 3 - Phần 4",
+                part: 4,
+                partName: "Chủ đề 4: Vật liệu dụng cụ cắt (Cutting Tool Materials)",
+                questionHtml: "<u class='kw'>Cutting tool</u> should <u class='kw'>maintain its hardness</u>.",
+                options: [
+                    "<u class='kw'>True</u>",
+                    "False"
+                ],
+                correctIndex: 0,
+                keywordsVi: "maintain its hardness (duy trì độ cứng ở nhiệt độ cắt).",
+                explanationVi: "Đúng (True). Dụng cụ cắt phải giữ được độ cứng cao hơn phôi ngay cả khi nhiệt cắt tăng lên."
+            },
+            {
+                id: 27,
+                oldRef: "Câu 4 - Phần 4",
+                part: 4,
+                partName: "Chủ đề 4: Vật liệu dụng cụ cắt (Cutting Tool Materials)",
+                questionHtml: "<u class='kw'>Thermal conductivity</u> of cutting tool must be",
+                options: [
+                    "<u class='kw'>High</u>",
+                    "Low",
+                    "Very low",
+                    "None of the mentioned"
+                ],
+                correctIndex: 0,
+                keywordsVi: "Thermal conductivity (độ dẫn nhiệt - giúp tản nhiệt nhanh khỏi mũi dao).",
+                explanationVi: "Độ dẫn nhiệt của vật liệu làm dao phải Cao (High) để dẫn nhiệt thoát nhanh khỏi lưỡi cắt."
+            },
+            {
+                id: 28,
+                oldRef: "Câu 5 - Phần 4",
+                part: 4,
+                partName: "Chủ đề 4: Vật liệu dụng cụ cắt (Cutting Tool Materials)",
+                questionHtml: "<u class='kw'>Hot hardness</u> of cutting tool should be",
+                options: [
+                    "<u class='kw'>Large</u>",
+                    "Small",
+                    "Very small",
+                    "None of the mentioned"
+                ],
+                correctIndex: 0,
+                keywordsVi: "Hot hardness (độ cứng nóng - giữ độ cứng ở nhiệt độ cao).",
+                explanationVi: "Độ cứng nóng (Hot hardness) của dao cắt phải Lớn (Large)."
+            },
+            {
+                id: 29,
+                oldRef: "Câu 6 - Phần 4",
+                part: 4,
+                partName: "Chủ đề 4: Vật liệu dụng cụ cắt (Cutting Tool Materials)",
+                questionHtml: "Which of the following is <u class='kw'>second hardest substance known</u>?",
+                options: [
+                    "Ceramics",
+                    "Cermets",
+                    "<u class='kw'>Cubic Boron Nitride (CBN)</u>",
+                    "Diamond"
+                ],
+                correctIndex: 2,
+                keywordsVi: "second hardest substance (vật liệu cứng thứ hai sau kim cương), Cubic Boron Nitride (CBN).",
+                explanationVi: "CBN (Nitrua Bo lập phương) là vật liệu siêu cứng đứng thứ hai chỉ sau Kim cương (Diamond)."
+            },
+            {
+                id: 30,
+                oldRef: "Câu 7 - Phần 4",
+                part: 4,
+                partName: "Chủ đề 4: Vật liệu dụng cụ cắt (Cutting Tool Materials)",
+                questionHtml: "Which of the following tools are generally manufactured by <u class='kw'>Powder metallurgy</u>?",
+                options: [
+                    "Low carbon steel",
+                    "Abrasives",
+                    "High carbon steel",
+                    "<u class='kw'>Cemented carbides</u>"
+                ],
+                correctIndex: 3,
+                keywordsVi: "Powder metallurgy (luyện kim bột), Cemented carbides (hợp kim cứng thiêu kết).",
+                explanationVi: "Hợp kim cứng (Cemented carbides) được sản xuất bằng cách ép và thiêu kết bột kim loại (Powder metallurgy)."
+            },
+            {
+                id: 31,
+                oldRef: "Câu 8 - Phần 4",
+                part: 4,
+                partName: "Chủ đề 4: Vật liệu dụng cụ cắt (Cutting Tool Materials)",
+                questionHtml: "Which of the following is <u class='kw'>hardest known material</u>?",
+                options: [
+                    "Cemented carbide",
+                    "Ceramics",
+                    "Cubic boron nitride (CBN)",
+                    "<u class='kw'>Diamond</u>"
+                ],
+                correctIndex: 3,
+                keywordsVi: "hardest known material (vật liệu cứng nhất), Diamond (kim cương).",
+                explanationVi: "Kim cương (Diamond) là vật liệu cứng nhất được biết đến."
+            },
+            {
+                id: 32,
+                oldRef: "Câu 9 - Phần 4",
+                part: 4,
+                partName: "Chủ đề 4: Vật liệu dụng cụ cắt (Cutting Tool Materials)",
+                questionHtml: "Which of the following cutting tool has <u class='kw'>highest hot hardness</u>?",
+                options: [
+                    "<u class='kw'>Ceramics</u>",
+                    "Cast alloys",
+                    "High speed steels",
+                    "Carbon tool steel"
+                ],
+                correctIndex: 0,
+                keywordsVi: "highest hot hardness (độ cứng nóng cao nhất trong các nhóm liệt kê), Ceramics (gốm cắt gọt).",
+                explanationVi: "Trong 4 nhóm được liệt kê, Ceramics (gốm cắt gọt) có độ cứng nóng cao nhất."
+            },
+
+            // --- CHỦ ĐỀ 5: TUỔI BỀN & MÒN DAO (Câu 33 - 38) ---
+            {
+                id: 33,
+                oldRef: "Câu 1 - Phần 5",
+                part: 5,
+                partName: "Chủ đề 5: Tuổi bền & Mòn dao (Tool Life & Tool Wear)",
+                questionHtml: "The <u class='kw'>tool life increases</u> with the...............",
+                options: [
+                    "<u class='kw'>Increase in side cutting edge angle</u>",
+                    "Decrease in side rake angle",
+                    "Decrease in nose radius",
+                    "Decrease in back rake angle"
+                ],
+                correctIndex: 0,
+                keywordsVi: "tool life increases (tuổi bền dao tăng), Increase in side cutting edge angle (tăng góc nghiêng chính/cắt cạnh).",
+                explanationVi: "Tăng góc nghiêng lưỡi cắt chính giúp giảm chiều dày phoi và tăng chiều dài lưỡi cắt tham gia tản nhiệt, từ đó tăng tuổi bền dao."
+            },
+            {
+                id: 34,
+                oldRef: "Câu 2 - Phần 5",
+                part: 5,
+                partName: "Chủ đề 5: Tuổi bền & Mòn dao (Tool Life & Tool Wear)",
+                questionHtml: "<u class='kw'>Wearing resistance</u> of cutting tool must be............",
+                options: [
+                    "<u class='kw'>High</u>",
+                    "Low",
+                    "Very low",
+                    "None of the mentioned"
+                ],
+                correctIndex: 0,
+                keywordsVi: "Wearing resistance (khả năng chống mài mòn).",
+                explanationVi: "Độ bền chống mài mòn (Wearing resistance) của dụng cụ cắt phải Cao (High)."
+            },
+            {
+                id: 35,
+                oldRef: "Câu 3 - Phần 5",
+                part: 5,
+                partName: "Chủ đề 5: Tuổi bền & Mòn dao (Tool Life & Tool Wear)",
+                questionHtml: "<u class='kw'>Hot hardness</u> of cutting tool should be",
+                options: [
+                    "<u class='kw'>Large</u>",
+                    "Small",
+                    "Very small",
+                    "None of the mentioned"
+                ],
+                correctIndex: 0,
+                keywordsVi: "Hot hardness (độ cứng nóng).",
+                explanationVi: "Độ cứng nóng của dao cắt phải Lớn (Large) để không bị mất tính cắt khi sinh nhiệt."
+            },
+            {
+                id: 36,
+                oldRef: "Câu 4 - Phần 5",
+                part: 5,
+                partName: "Chủ đề 5: Tuổi bền & Mòn dao (Tool Life & Tool Wear)",
+                questionHtml: "The <u class='kw'>cutting tool wears</u> due to",
+                options: [
+                    "Cutting point dulling",
+                    "Crater wear",
+                    "Flank wear",
+                    "<u class='kw'>All of the above</u>"
+                ],
+                correctIndex: 3,
+                keywordsVi: "Cutting point dulling (cùn mũi dao), Crater wear (mòn mặt trước), Flank wear (mòn mặt sau).",
+                explanationVi: "Dao cắt bị mòn do cả 3 dạng: cùn mũi dao, mòn hố mặt trước và mòn mặt sau → All of the above."
+            },
+            {
+                id: 37,
+                oldRef: "Câu 5 - Phần 5",
+                part: 5,
+                partName: "Chủ đề 5: Tuổi bền & Mòn dao (Tool Life & Tool Wear)",
+                questionHtml: "Which of the following <u class='kw'>cutting conditions greatly affects</u> the <u class='kw'>tool wear</u>?",
+                options: [
+                    "<u class='kw'>Cutting speed</u>",
+                    "Feed",
+                    "Depth of cut",
+                    "None of the mentioned"
+                ],
+                correctIndex: 0,
+                keywordsVi: "Cutting speed (vận tốc cắt - ảnh hưởng lớn nhất theo công thức Taylor).",
+                explanationVi: "Vận tốc cắt (Cutting speed) ảnh hưởng mạnh nhất đến nhiệt cắt và mòn dao theo phương trình Taylor."
+            },
+            {
+                id: 38,
+                oldRef: "Câu 6 - Phần 5",
+                part: 5,
+                partName: "Chủ đề 5: Tuổi bền & Mòn dao (Tool Life & Tool Wear)",
+                questionHtml: "Which of the <u class='kw'>causes of tool wear</u>?",
+                options: [
+                    "Abrasive",
+                    "Diffusion",
+                    "Adhesive",
+                    "<u class='kw'>all of the above</u>"
+                ],
+                correctIndex: 3,
+                keywordsVi: "Abrasive (mài mòn cơ học), Diffusion (khuếch tán), Adhesive (dính bám).",
+                explanationVi: "Các cơ chế gây mòn dao gồm mài mòn cơ học, mòn khuếch tán và mòn dính bám → all of the above."
+            },
+
+            // --- CHỦ ĐỀ 6: TRA BẢNG & TÍNH TOÁN TỐC ĐỘ TIỆN (Câu 39 - 46) ---
+            {
+                id: 39,
+                oldRef: "Câu 1 - Phần 6",
+                part: 6,
+                partName: "Chủ đề 6: Tra bảng Machinery’s Handbook & Tính tốc độ tiện",
+                questionHtml: "From Table 3 Machinery’s Handbook, find <u class='kw'>Vopt</u> with <u class='kw'>416 Martensitic at 150 HB</u> with a <u class='kw'>tough coated carbide</u> cutter.",
+                options: [
+                    "625 ft/min",
+                    "<u class='kw'>695 ft/min</u>",
+                    "815 ft/min",
+                    "875 ft/min"
+                ],
+                correctIndex: 1,
+                keywordsVi: "Table 3, 416 Martensitic 150 HB, tough coated carbide → 695 ft/min.",
+                explanationVi: "Tra Bảng 3 Machinery's Handbook (Stainless Steels): thép 416 Martensitic 150 HB với dao tough coated carbide cho giá trị 695 ft/min."
+            },
+            {
+                id: 40,
+                oldRef: "Câu 2 - Phần 6",
+                part: 6,
+                partName: "Chủ đề 6: Tra bảng Machinery’s Handbook & Tính tốc độ tiện",
+                questionHtml: "From Table 1 Machinery’s Handbook, find <u class='kw'>Vavg</u> with <u class='kw'>1045 Plain carbon steels at 350 HB</u> with a <u class='kw'>hard uncoated carbide</u> cutter.",
+                options: [
+                    "515 ft/min",
+                    "<u class='kw'>235 ft/min</u>",
+                    "685 ft/min",
+                    "705 ft/min"
+                ],
+                correctIndex: 1,
+                keywordsVi: "Table 1, Vavg, 1045 Plain carbon steels 350 HB, hard uncoated carbide → 235 ft/min.",
+                explanationVi: "Tra Bảng 1 Machinery's Handbook: thép 1045 ở độ cứng 350 HB với dao hard uncoated carbide có Vavg = 235 ft/min."
+            },
+            {
+                id: 41,
+                oldRef: "Câu 3 - Phần 6",
+                part: 6,
+                partName: "Chủ đề 6: Tra bảng Machinery’s Handbook & Tính tốc độ tiện",
+                questionHtml: "From Table 3 Machinery’s Handbook, find <u class='kw'>Fopt</u> with <u class='kw'>416 Martensitic at 150 HB</u> with a <u class='kw'>tough coated carbide</u> cutter.",
+                options: [
+                    "0.028 in/rev",
+                    "28 in/rev",
+                    "<u class='kw'>0.013 in/rev</u>",
+                    "13 in/rev"
+                ],
+                correctIndex: 2,
+                keywordsVi: "Table 3, Fopt (lượng chạy dao tối ưu), 416 Martensitic 150 HB → 0.013 in/rev.",
+                explanationVi: "Giá trị Fopt trong bảng ghi 13 (đơn vị 10^-3 in/rev) tương đương 0.013 in/rev."
+            },
+            {
+                id: 42,
+                oldRef: "Câu 4 - Phần 6",
+                part: 6,
+                partName: "Chủ đề 6: Tra bảng Machinery’s Handbook & Tính tốc độ tiện",
+                questionHtml: "From Table 1 Machinery’s Handbook, find <u class='kw'>VHSS</u> with <u class='kw'>1045 Plain carbon steels at 350 HB</u>.",
+                options: [
+                    "60 fpm",
+                    "40 fpm",
+                    "<u class='kw'>30 fpm</u>",
+                    "50 fpm"
+                ],
+                correctIndex: 2,
+                keywordsVi: "Table 1, VHSS, 1045 Plain carbon steels at 350 HB → 30 fpm.",
+                explanationVi: "Tra Bảng 1 Machinery's Handbook cho thép 1045 ở 350 HB với dao thép gió HSS được VHSS = 30 fpm."
+            },
+            {
+                id: 43,
+                oldRef: "Câu 5 - Phần 6",
+                part: 6,
+                partName: "Chủ đề 6: Tra bảng Machinery’s Handbook & Tính tốc độ tiện",
+                questionHtml: "Turning <u class='kw'>1045 steel at 250 HB</u> with a tough coated carbide cutter, 0.014 IPR feed, 0.2” depth of cut, 45 degree lead angle, and the part is <u class='kw'>1.5” in diameter</u>. Calculate cutting speed.",
+                options: [
+                    "3000 rpm",
+                    "<u class='kw'>2571 rpm</u>",
+                    "2200 rpm",
+                    "2500 rpm"
+                ],
+                correctIndex: 1,
+                keywordsVi: "1045 steel 250 HB, diameter 1.5”, tough coated carbide → 2571 rpm.",
+                explanationVi: "Áp dụng công thức tính số vòng quay trục chính N = (12 × Vc) / (π × D) với D = 1.5\" cho kết quả 2571 rpm."
+            },
+            {
+                id: 44,
+                oldRef: "Câu 6 - Phần 6",
+                part: 6,
+                partName: "Chủ đề 6: Tra bảng Machinery’s Handbook & Tính tốc độ tiện",
+                questionHtml: "Turning <u class='kw'>4140 steel at 250 HB</u> with a cermet cutter, 0.005 IPR feed, 0.04” depth of cut, 15 degree lead angle, and the part is <u class='kw'>3.25” in diameter</u>. Calculate cutting speed.",
+                options: [
+                    "<u class='kw'>1687 rpm</u>",
+                    "4000 rpm",
+                    "2000 rpm",
+                    "1177 rpm"
+                ],
+                correctIndex: 0,
+                keywordsVi: "4140 steel 250 HB, cermet cutter, diameter 3.25” → 1687 rpm.",
+                explanationVi: "Tính tốc độ trục chính cho thép 4140 (250 HB) đường kính 3.25\" với dao cermet cho kết quả 1687 rpm."
+            },
+            {
+                id: 45,
+                oldRef: "Câu 7 - Phần 6",
+                part: 6,
+                partName: "Chủ đề 6: Tra bảng Machinery’s Handbook & Tính tốc độ tiện",
+                questionHtml: "Turning <u class='kw'>C36000 CD free cutting brass</u> <u class='kw'>2.25\" diameter</u> with HSS cutter at 0.009 IPR feed and 0.090\" depth of cut. Calculate cutting speed.",
+                options: [
+                    "800 rpm",
+                    "<u class='kw'>692 rpm</u>",
+                    "720 rpm",
+                    "540 rpm"
+                ],
+                correctIndex: 1,
+                keywordsVi: "C36000 brass, 2.25\" diameter, HSS cutter → 692 rpm.",
+                explanationVi: "Tiện đồng thau C36000 đường kính 2.25\" bằng dao HSS cho số vòng quay 692 rpm."
+            },
+            {
+                id: 46,
+                oldRef: "Câu 8 - Phần 6",
+                part: 6,
+                partName: "Chủ đề 6: Tra bảng Machinery’s Handbook & Tính tốc độ tiện",
+                questionHtml: "Turning <u class='kw'>12L14 CD free machining leaded steel 225 HB</u>, <u class='kw'>2\" diameter</u> with HSS cutter. 3/8\" depth of cut and 0.015 IPR feed. Calculate cutting speed.",
+                options: [
+                    "<u class='kw'>164 rpm</u>",
+                    "210 rpm",
+                    "150 rpm",
+                    "177 rpm"
+                ],
+                correctIndex: 0,
+                keywordsVi: "12L14 leaded steel 225 HB, 2\" diameter, HSS cutter → 164 rpm.",
+                explanationVi: "Tiện thép dễ cắt 12L14 đường kính 2\" chiều sâu cắt 3/8\" bằng dao HSS cho tốc độ 164 rpm."
+            },
+
+            // --- CHỦ ĐỀ 7: REN & GIA CÔNG BIẾN DẠNG (Câu 47 - 56) ---
+            {
+                id: 47,
+                oldRef: "Câu 1 - Phần 7",
+                part: 7,
+                partName: "Chủ đề 7: Ren & Gia công biến dạng (Screw Threads & Forming)",
+                questionHtml: "For the following thread sizes <u class='kw'>1 – 72 UNF 2B</u>, find the <u class='kw'>major diameter</u> and <u class='kw'>minor diameter range</u>.",
+                options: [
+                    "<u class='kw'>0.0730 inch, 0.0580 – 0.0635 inch.</u>",
+                    "0.0730 inch, 0.0580 – 0.0623 inch",
+                    "0.0735 inch, 0.0580 – 0.0635 inch",
+                    "None of the above"
+                ],
+                correctIndex: 0,
+                keywordsVi: "1 – 72 UNF 2B (ren hệ Unified Fine cỡ #1, 72 ren/inch, cấp chính xác 2B ren trong), major diameter (đường kính ngoài = 0.0730 in), minor diameter range (khoảng đường kính chân ren).",
+                explanationVi: "Tra bảng tiêu chuẩn ren Unified (UNF): cỡ #1 (1-72 UNF 2B) có đường kính danh nghĩa ngoài 0.0730 inch và khoảng đường kính trong 0.0580 – 0.0635 inch."
+            },
+            {
+                id: 48,
+                oldRef: "Câu 2 - Phần 7",
+                part: 7,
+                partName: "Chủ đề 7: Ren & Gia công biến dạng (Screw Threads & Forming)",
+                questionHtml: "For the following thread sizes <u class='kw'>1 – 72 UNF 2B</u>, find the <u class='kw'>pitch diameter range</u> and <u class='kw'>pitch</u>",
+                options: [
+                    "0.0629 – 0.0648 inch, 0.0139 inch",
+                    "<u class='kw'>0.0640 – 0.0665 inch, 0.0139 inch</u>",
+                    "0.0640 – 0.0665 inch, 0.0140 inch",
+                    "None of the above"
+                ],
+                correctIndex: 1,
+                keywordsVi: "pitch diameter range (khoảng đường kính trung bình), pitch (bước ren P = 1/72 ≈ 0.0139 inch).",
+                explanationVi: "Với 72 ren/inch thì bước ren P = 1/72 = 0.0139 inch; đường kính trung bình ren trong 2B nằm trong khoảng 0.0640 – 0.0665 inch."
+            },
+            {
+                id: 49,
+                oldRef: "Câu 3 - Phần 7",
+                part: 7,
+                partName: "Chủ đề 7: Ren & Gia công biến dạng (Screw Threads & Forming)",
+                questionHtml: "What is the <u class='kw'>depth of thread</u> for <u class='kw'>1 – 72 UNF 2B</u> ?",
+                options: [
+                    "0.00480 – 0.0075 inch",
+                    "0.00475 – 0.0080 inch",
+                    "<u class='kw'>0.00475 – 0.0075 inch</u>",
+                    "None of the above"
+                ],
+                correctIndex: 2,
+                keywordsVi: "depth of thread (chiều cao/độ sâu ren), 2B (ren trong cấp trung bình).",
+                explanationVi: "Chiều cao ren (depth of thread) của ren trong 1 – 72 UNF 2B bằng (Major - Minor)/2 = 0.00475 – 0.0075 inch."
+            },
+            {
+                id: 50,
+                oldRef: "Câu 4 - Phần 7",
+                part: 7,
+                partName: "Chủ đề 7: Ren & Gia công biến dạng (Screw Threads & Forming)",
+                questionHtml: "What is the <u class='kw'>depth of thread</u> for <u class='kw'>1 – 72 UNF 2A</u> ?",
+                options: [
+                    "0.0070 – 0.00825 inch",
+                    "<u class='kw'>0.0065 – 0.00825 inch</u>",
+                    "0.0065 – 0.00850 inch",
+                    "None of the above"
+                ],
+                correctIndex: 1,
+                keywordsVi: "depth of thread (chiều cao ren), 2A (ren ngoài cấp trung bình).",
+                explanationVi: "Chiều cao ren của ren ngoài 1 – 72 UNF 2A nằm trong khoảng 0.0065 – 0.00825 inch."
+            },
+            {
+                id: 51,
+                oldRef: "Câu 5 - Phần 7",
+                part: 7,
+                partName: "Chủ đề 7: Ren & Gia công biến dạng (Screw Threads & Forming)",
+                questionHtml: "The following is 1 – 64 UNC <u class='kw'>2A</u> of Thread. What is <u class='kw'>2A</u>?",
+                options: [
+                    "Loose fit , internal thread",
+                    "Medium fit, internal thread",
+                    "Interference fit , external thread",
+                    "<u class='kw'>Medium fit, external thread</u>"
+                ],
+                correctIndex: 3,
+                keywordsVi: "2 (cấp lắp ghép trung bình - Medium fit), A (ren ngoài - external thread; B là ren trong).",
+                explanationVi: "Trong ký hiệu ren Unified: số 2 là lắp ghép trung bình (Medium fit), chữ A là ren ngoài (external thread), chữ B là ren trong (internal thread)."
+            },
+            {
+                id: 52,
+                oldRef: "Câu 6 - Phần 7",
+                part: 7,
+                partName: "Chủ đề 7: Ren & Gia công biến dạng (Screw Threads & Forming)",
+                questionHtml: "The following is 5/8 – 18 UNF <u class='kw'>3B</u> of Thread. What is <u class='kw'>3B</u>?",
+                options: [
+                    "Loose fit , internal thread",
+                    "<u class='kw'>Interference fit , internal thread</u>",
+                    "Medium fit, external thread",
+                    "Interference fit , external thread"
+                ],
+                correctIndex: 1,
+                keywordsVi: "3 (cấp lắp ghép khít/chặt nhất trong hệ UNF - đề ký hiệu Interference fit), B (ren trong - internal thread).",
+                explanationVi: "Chữ B chỉ ren trong (internal thread) và cấp 3 là cấp lắp ghép chính xác khít nhất (được chọn tương ứng là Interference fit, internal thread)."
+            },
+            {
+                id: 53,
+                oldRef: "Câu 7 - Phần 7",
+                part: 7,
+                partName: "Chủ đề 7: Ren & Gia công biến dạng (Screw Threads & Forming)",
+                questionHtml: "What is the process, in which the metal is caused to <u class='kw'>flow through a restricted orifice</u> to create an <u class='kw'>extremely elongated strip</u> of uniform and comparatively smaller cross-sectional area, called?",
+                options: [
+                    "Rolling",
+                    "<u class='kw'>Extrusion</u>",
+                    "Drawing",
+                    "Spinning"
+                ],
+                correctIndex: 1,
+                keywordsVi: "flow through a restricted orifice (chảy qua lỗ khuôn hẹp), Extrusion (ép đùn).",
+                explanationVi: "Quá trình đẩy kim loại chảy qua lỗ khuôn hẹp (restricted orifice) để tạo thanh/ống dài có tiết diện không đổi gọi là Ép đùn (Extrusion)."
+            },
+            {
+                id: 54,
+                oldRef: "Câu 8 - Phần 7",
+                part: 7,
+                partName: "Chủ đề 7: Ren & Gia công biến dạng (Screw Threads & Forming)",
+                questionHtml: "Which of the following is an example of <u class='kw'>constant mass manufacturing process</u>?",
+                options: [
+                    "<u class='kw'>Rolling</u>",
+                    "Turning",
+                    "Broaching",
+                    "Sawing"
+                ],
+                correctIndex: 0,
+                keywordsVi: "constant mass manufacturing process (gia công bảo toàn khối lượng/không tạo phoi), Rolling (cán kim loại).",
+                explanationVi: "Cán (Rolling) là gia công biến dạng dẻo nên bảo toàn khối lượng phôi (constant mass), không bị mất mát vật liệu thành phoi như tiện, chuốt, cưa."
+            },
+            {
+                id: 55,
+                oldRef: "Câu 9 - Phần 7",
+                part: 7,
+                partName: "Chủ đề 7: Ren & Gia công biến dạng (Screw Threads & Forming)",
+                questionHtml: "<u class='kw'>Tap</u> is used for",
+                options: [
+                    "Making round hole on a job",
+                    "<u class='kw'>Making internal threads</u>",
+                    "Making external threads on a rod",
+                    "All of the above"
+                ],
+                correctIndex: 1,
+                keywordsVi: "Tap (mũi ta-rô), Making internal threads (tạo ren trong/ren lỗ).",
+                explanationVi: "Mũi ta-rô (Tap) dùng để cắt ren trong (internal threads) bên trong lỗ đã khoan sẵn."
+            },
+            {
+                id: 56,
+                oldRef: "Câu 10 - Phần 7",
+                part: 7,
+                partName: "Chủ đề 7: Ren & Gia công biến dạng (Screw Threads & Forming)",
+                questionHtml: "<u class='kw'>Die thread</u> is used for",
+                options: [
+                    "<u class='kw'>Making external threads</u>",
+                    "Making internal threads",
+                    "Making round hole on a job",
+                    "None of the above"
+                ],
+                correctIndex: 0,
+                keywordsVi: "Die thread (bàn ren), Making external threads (tạo ren ngoài/ren trục).",
+                explanationVi: "Bàn ren (Die thread) dùng để cắt ren ngoài (external threads) trên thân trục trụ."
+            },
+
+            // --- CHỦ ĐỀ 8: GIA CÔNG PHAY & DAO PHAY (Câu 57 - 70) ---
+            {
+                id: 57,
+                oldRef: "Câu 1 - Phần 8",
+                part: 8,
+                partName: "Chủ đề 8: Gia công Phay & Dao phay (Milling Processes)",
+                questionHtml: "How is the <u class='kw'>workpiece fed</u> of in <u class='kw'>down milling</u> process?",
+                options: [
+                    "<u class='kw'>In down milling process, the workpiece is fed in the same direction as that of cutter's tangential velocity</u>",
+                    "In down milling process, the workpiece is fed in the opposite direction as that of cutter's tangential velocity"
+                ],
+                correctIndex: 0,
+                keywordsVi: "down milling (phay thuận), same direction as cutter's tangential velocity (cùng chiều với vận tốc tiếp tuyến của dao).",
+                explanationVi: "Trong phay thuận (Down milling), chiều tiến của bàn máy/phôi cùng chiều với chiều quay tiếp tuyến của răng dao tại vùng cắt."
+            },
+            {
+                id: 58,
+                oldRef: "Câu 2 - Phần 8",
+                part: 8,
+                partName: "Chủ đề 8: Gia công Phay & Dao phay (Milling Processes)",
+                questionHtml: "In <u class='kw'>metal cutting process</u>...........",
+                options: [
+                    "<u class='kw'>material removal is affected by relative motion between tool and the workpiece</u>",
+                    "material removal is not affected by relative motion between tool and the workpiece"
+                ],
+                correctIndex: 0,
+                keywordsVi: "relative motion between tool and the workpiece (chuyển động tương đối giữa dao và phôi).",
+                explanationVi: "Quá trình bóc tách kim loại chỉ xảy ra nhờ chuyển động tương đối (vận tốc cắt và chạy dao) giữa dụng cụ cắt và phôi."
+            },
+            {
+                id: 59,
+                oldRef: "Câu 3 - Phần 8",
+                part: 8,
+                partName: "Chủ đề 8: Gia công Phay & Dao phay (Milling Processes)",
+                questionHtml: "The type of tool used on <u class='kw'>milling machine</u> is...........",
+                options: [
+                    "Two point cutting tool",
+                    "Single point cutting tool",
+                    "Three point cutting tool",
+                    "<u class='kw'>Multi-point cutting tool</u>"
+                ],
+                correctIndex: 3,
+                keywordsVi: "milling machine (máy phay), Multi-point cutting tool (dụng cụ cắt nhiều lưỡi cắt).",
+                explanationVi: "Dao phay là dụng cụ cắt nhiều lưỡi cắt (Multi-point cutting tool), mỗi răng đóng vai trò một lưỡi cắt."
+            },
+            {
+                id: 60,
+                oldRef: "Câu 4 - Phần 8",
+                part: 8,
+                partName: "Chủ đề 8: Gia công Phay & Dao phay (Milling Processes)",
+                questionHtml: "in <u class='kw'>down milling</u>, the <u class='kw'>thickness of chip</u> is..............",
+                options: [
+                    "Minimum at the beginning of the cut and maximum at the end of the cut",
+                    "<u class='kw'>Maximum at the beginning of the cut and minimum at the end of the cut</u>",
+                    "Uniform throughout the cut",
+                    "None of above"
+                ],
+                correctIndex: 1,
+                keywordsVi: "down milling (phay thuận), thickness of chip (chiều dày phoi: lớn nhất khi bắt đầu cắt và nhỏ nhất khi kết thúc).",
+                explanationVi: "Phay thuận cắt từ dày đến mỏng: chiều dày phoi lớn nhất lúc răng dao mới chạm phôi và giảm dần về 0 khi thoát dao."
+            },
+            {
+                id: 61,
+                oldRef: "Câu 5 - Phần 8",
+                part: 8,
+                partName: "Chủ đề 8: Gia công Phay & Dao phay (Milling Processes)",
+                questionHtml: "in <u class='kw'>up milling</u>, the <u class='kw'>thickness of chip</u> is..........",
+                options: [
+                    "<u class='kw'>Minimum at the beginning of the cut and maximum at the end of the cut</u>",
+                    "Maximum at the beginning of the cut and minimum at the end of the cut",
+                    "Uniform throughout the cut",
+                    "None of the above"
+                ],
+                correctIndex: 0,
+                keywordsVi: "up milling (phay nghịch), thickness of chip (chiều dày phoi: nhỏ nhất từ 0 khi bắt đầu và lớn nhất khi thoát dao).",
+                explanationVi: "Phay nghịch cắt từ mỏng đến dày: chiều dày phoi bằng 0 khi bắt đầu cắt và đạt cực đại khi răng dao thoát khỏi phôi."
+            },
+            {
+                id: 62,
+                oldRef: "Câu 6 - Phần 8",
+                part: 8,
+                partName: "Chủ đề 8: Gia công Phay & Dao phay (Milling Processes)",
+                questionHtml: "In..........operation, the <u class='kw'>cutting force is maximum when the tooth begins</u> its cut and reduces it to minimum when the tooth leaves the work.",
+                options: [
+                    "Up milling",
+                    "<u class='kw'>Down milling</u>",
+                    "Face milling",
+                    "End milling"
+                ],
+                correctIndex: 1,
+                keywordsVi: "cutting force is maximum when the tooth begins (lực cắt lớn nhất khi răng dao bắt đầu ăn vào phôi), Down milling (phay thuận).",
+                explanationVi: "Vì phoi dày nhất ở đầu vết cắt nên trong phay thuận (Down milling), lực cắt lớn nhất ngay lúc răng dao bắt đầu cắt."
+            },
+            {
+                id: 63,
+                oldRef: "Câu 7 - Phần 8",
+                part: 8,
+                partName: "Chủ đề 8: Gia công Phay & Dao phay (Milling Processes)",
+                questionHtml: "In..........operation, the <u class='kw'>cutting force is minimum when the tooth begins</u> its cut and reduces it to maximum when the tooth leaves the work.",
+                options: [
+                    "<u class='kw'>Up milling</u>",
+                    "Down milling",
+                    "Face milling",
+                    "End milling"
+                ],
+                correctIndex: 0,
+                keywordsVi: "cutting force is minimum when the tooth begins (lực cắt nhỏ nhất khi răng bắt đầu cắt), Up milling (phay nghịch).",
+                explanationVi: "Trong phay nghịch (Up milling), lực cắt tăng dần từ nhỏ nhất ở đầu vết cắt đến lớn nhất ở cuối vết cắt."
+            },
+            {
+                id: 64,
+                oldRef: "Câu 8 - Phần 8",
+                part: 8,
+                partName: "Chủ đề 8: Gia công Phay & Dao phay (Milling Processes)",
+                questionHtml: "The cutting tool in a <u class='kw'>milling machine</u> is <u class='kw'>mounted on</u>............",
+                options: [
+                    "Spindle",
+                    "<u class='kw'>Arbor</u>",
+                    "Column",
+                    "Knee"
+                ],
+                correctIndex: 1,
+                keywordsVi: "Arbor (trục gá dao phay - trên máy phay ngang).",
+                explanationVi: "Trên máy phay ngang, dao phay đĩa/trụ được lắp lên trục gá dao (Arbor)."
+            },
+            {
+                id: 65,
+                oldRef: "Câu 9 - Phần 8",
+                part: 8,
+                partName: "Chủ đề 8: Gia công Phay & Dao phay (Milling Processes)",
+                questionHtml: "The process of removing metal by a cutter which is <u class='kw'>rotated against the direction of travel of workpiece</u>, is called............",
+                options: [
+                    "<u class='kw'>Up milling</u>",
+                    "Down milling",
+                    "Face milling",
+                    "End milling"
+                ],
+                correctIndex: 0,
+                keywordsVi: "rotated against the direction of travel (quay ngược chiều tiến của phôi), Up milling (phay nghịch).",
+                explanationVi: "Dao quay ngược chiều tiến của phôi là phương pháp Phay nghịch (Up milling)."
+            },
+            {
+                id: 66,
+                oldRef: "Câu 10 - Phần 8",
+                part: 8,
+                partName: "Chủ đề 8: Gia công Phay & Dao phay (Milling Processes)",
+                questionHtml: "The process of removing metal by a cutter which is <u class='kw'>rotated in the same direction of travel of workpiece</u>, is called.............",
+                options: [
+                    "Up milling",
+                    "<u class='kw'>Down milling</u>",
+                    "Face milling",
+                    "End milling"
+                ],
+                correctIndex: 1,
+                keywordsVi: "rotated in the same direction of travel (quay cùng chiều tiến của phôi), Down milling (phay thuận).",
+                explanationVi: "Dao quay cùng chiều tiến của phôi là phương pháp Phay thuận (Down milling)."
+            },
+            {
+                id: 67,
+                oldRef: "Câu 11 - Phần 8",
+                part: 8,
+                partName: "Chủ đề 8: Gia công Phay & Dao phay (Milling Processes)",
+                questionHtml: "Following <u class='kw'>type of gear(s)</u> can be <u class='kw'>cut on milling machine</u>.",
+                options: [
+                    "Worm",
+                    "Spiral bevel",
+                    "Spur",
+                    "<u class='kw'>All of the above</u>"
+                ],
+                correctIndex: 3,
+                keywordsVi: "Worm (bánh vít), Spiral bevel (bánh răng côn xoắn), Spur (bánh răng trụ răng thẳng).",
+                explanationVi: "Kết hợp đầu phân độ, máy phay vạn năng có thể gia công được bánh vít, bánh răng côn xoắn và bánh răng trụ thẳng → All of the above."
+            },
+            {
+                id: 68,
+                oldRef: "Câu 12 - Phần 8",
+                part: 8,
+                partName: "Chủ đề 8: Gia công Phay & Dao phay (Milling Processes)",
+                questionHtml: "In <u class='kw'>end mill cutter</u>, <u class='kw'>flutes</u> of the milling bit are………..",
+                options: [
+                    "<u class='kw'>Deep helical grooves running up the cutter</u>",
+                    "Sharp blade along the edge",
+                    "Holes",
+                    "None of the above"
+                ],
+                correctIndex: 0,
+                keywordsVi: "end mill cutter (dao phay ngón), flutes (rãnh xoắn thoát phoi chạy dọc thân dao).",
+                explanationVi: "Flutes trên dao phay ngón là các rãnh xoắn sâu chạy dọc theo thân dao để chứa và thoát phoi."
+            },
+            {
+                id: 69,
+                oldRef: "Câu 13 - Phần 8",
+                part: 8,
+                partName: "Chủ đề 8: Gia công Phay & Dao phay (Milling Processes)",
+                questionHtml: "In <u class='kw'>end mill cutter</u>, <u class='kw'>chips are pulled up</u> the……..",
+                options: [
+                    "<u class='kw'>Flute</u>",
+                    "Tooth",
+                    "Tip",
+                    "Shank"
+                ],
+                correctIndex: 0,
+                keywordsVi: "chips are pulled up (phoi được thoát lên trên theo), Flute (rãnh thoát phoi).",
+                explanationVi: "Phoi cắt được cuộn và đẩy thoát lên phía trên dọc theo rãnh thoát phoi (Flute)."
+            },
+            {
+                id: 70,
+                oldRef: "Câu 14 - Phần 8",
+                part: 8,
+                partName: "Chủ đề 8: Gia công Phay & Dao phay (Milling Processes)",
+                questionHtml: "<u class='kw'>End mills</u> have <u class='kw'>cutting teeth</u>……..",
+                options: [
+                    "At one end",
+                    "On the sides",
+                    "<u class='kw'>Both (A) and (B)</u>",
+                    "None of the above"
+                ],
+                correctIndex: 2,
+                keywordsVi: "End mills (dao phay ngón), cutting teeth (lưỡi cắt ở cả mặt đầu và mặt bên/trụ).",
+                explanationVi: "Dao phay ngón (End mills) có lưỡi cắt ở cả mặt đầu (at one end) lẫn mặt trụ xung quanh (on the sides)."
+            },
+
+            // --- CHỦ ĐỀ 9: CHẾ ĐỘ CẮT, LỰC CẮT & ĐỘ NHÁM (Câu 71 - 76) ---
+            {
+                id: 71,
+                oldRef: "Câu 1 - Phần 9",
+                part: 9,
+                partName: "Chủ đề 9: Chế độ cắt, Lực cắt & Độ nhám (Cutting Parameters)",
+                questionHtml: "The <u class='kw'>thickness of layer material removed in one pass</u> of workpiece under the cutter is called as",
+                options: [
+                    "single pass cut",
+                    "<u class='kw'>depth of cut</u>",
+                    "width of cut",
+                    "face cut"
+                ],
+                correctIndex: 1,
+                keywordsVi: "thickness of layer material removed in one pass (chiều dày lớp vật liệu bóc đi trong một lần chạy dao), depth of cut (chiều sâu cắt).",
+                explanationVi: "Chiều dày lớp kim loại được hớt đi trong một lần chạy dao là chiều sâu cắt (depth of cut)."
+            },
+            {
+                id: 72,
+                oldRef: "Câu 2 - Phần 9",
+                part: 9,
+                partName: "Chủ đề 9: Chế độ cắt, Lực cắt & Độ nhám (Cutting Parameters)",
+                questionHtml: "Which <u class='kw'>cutting condition</u> affects the <u class='kw'>cutting temperature predominantly</u>?",
+                options: [
+                    "Depth of cut",
+                    "<u class='kw'>Cutting speed</u>",
+                    "Feed",
+                    "None of the above has any effect on cutting temperature"
+                ],
+                correctIndex: 1,
+                keywordsVi: "cutting temperature predominantly (ảnh hưởng chủ yếu nhất đến nhiệt độ cắt), Cutting speed (vận tốc cắt).",
+                explanationVi: "Vận tốc cắt (Cutting speed) là thông số ảnh hưởng mạnh nhất đến nhiệt độ vùng cắt."
+            },
+            {
+                id: 73,
+                oldRef: "Câu 3 - Phần 9",
+                part: 9,
+                partName: "Chủ đề 9: Chế độ cắt, Lực cắt & Độ nhám (Cutting Parameters)",
+                questionHtml: "The <u class='kw'>forces required for metal cutting</u> operation",
+                options: [
+                    "increase with increase in the feed of the tool and decreases with increase in the depth of cut",
+                    "decrease with increase in the feed of the tool and increases with increase in the depth of cut",
+                    "<u class='kw'>increase with increase in both the feed of the tool and the depth of cut</u>",
+                    "decrease with increase in both the feed of the tool and the depth of cut"
+                ],
+                correctIndex: 2,
+                keywordsVi: "forces required for metal cutting (lực cắt gọt - tăng khi cả lượng chạy dao feed và chiều sâu cắt depth of cut tăng).",
+                explanationVi: "Diện tích tiết diện phoi A = f × t, nên khi tăng cả lượng chạy dao (feed) và chiều sâu cắt (depth of cut) thì lực cắt đều tăng."
+            },
+            {
+                id: 74,
+                oldRef: "Câu 4 - Phần 9",
+                part: 9,
+                partName: "Chủ đề 9: Chế độ cắt, Lực cắt & Độ nhám (Cutting Parameters)",
+                questionHtml: "The <u class='kw'>increase in depth of cut and feed rate</u>…...<u class='kw'>surface finish</u>.",
+                options: [
+                    "Improves",
+                    "<u class='kw'>Deteriorates</u>",
+                    "Does not effect",
+                    "None of these"
+                ],
+                correctIndex: 1,
+                keywordsVi: "Deteriorates (làm xấu đi / giảm độ nhẵn bóng bề mặt).",
+                explanationVi: "Tăng lượng chạy dao và chiều sâu cắt làm tăng chiều cao nhấp nhô tế vi và rung động, khiến độ bóng bề mặt bị xấu đi (Deteriorates)."
+            },
+            {
+                id: 75,
+                oldRef: "Câu 5 - Phần 9",
+                part: 9,
+                partName: "Chủ đề 9: Chế độ cắt, Lực cắt & Độ nhám (Cutting Parameters)",
+                questionHtml: "The <u class='kw'>tool life</u> is effected by",
+                options: [
+                    "Depth of cut",
+                    "Cutting speed",
+                    "Feed",
+                    "<u class='kw'>All of the above</u>"
+                ],
+                correctIndex: 3,
+                keywordsVi: "tool life (tuổi bền dụng cụ cắt - chịu ảnh hưởng bởi cả V, f và t).",
+                explanationVi: "Tuổi bền dao phụ thuộc vào cả vận tốc cắt (mạnh nhất), lượng chạy dao và chiều sâu cắt → All of the above."
+            },
+            {
+                id: 76,
+                oldRef: "Câu 6 - Phần 9",
+                part: 9,
+                partName: "Chủ đề 9: Chế độ cắt, Lực cắt & Độ nhám (Cutting Parameters)",
+                questionHtml: "As the <u class='kw'>cutting speed increases</u>, the <u class='kw'>tool cutting forces</u>",
+                options: [
+                    "Remain constant",
+                    "Increases",
+                    "<u class='kw'>Decreases</u>",
+                    "First increases and then decreases"
+                ],
+                correctIndex: 2,
+                keywordsVi: "cutting speed increases (tăng vận tốc cắt -> nhiệt độ tăng làm mềm phôi ở vùng biến dạng), tool cutting forces Decreases (lực cắt giảm).",
+                explanationVi: "Khi tăng vận tốc cắt trong vùng cắt tốc độ cao, nhiệt độ làm mềm lớp kim loại biến dạng và giảm ma sát nên lực cắt giảm (Decreases)."
+            },
+
+            // --- CHỦ ĐỀ 10: NGUYÊN CÔNG KHOAN & MŨI KHOAN (Câu 77 - 96) ---
+            {
+                id: 77,
+                oldRef: "Câu 1 - Phần 10",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "The <u class='kw'>distance a drill moves into the work for each revolution</u> of the spindle is called………..",
+                options: [
+                    "Speed of drill",
+                    "Cutting speed of drill",
+                    "<u class='kw'>Feed of drill</u>",
+                    "Depth of drill"
+                ],
+                correctIndex: 2,
+                keywordsVi: "distance a drill moves into the work for each revolution (quãng đường mũi khoan tiến vào phôi sau mỗi vòng quay), Feed of drill (lượng chạy dao khoan).",
+                explanationVi: "Lượng tiến dọc trục của mũi khoan sau mỗi vòng quay (mm/vòng) được gọi là lượng chạy dao khoan (Feed of drill)."
+            },
+            {
+                id: 78,
+                oldRef: "Câu 2 - Phần 10",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "A <u class='kw'>15 mm drilling machine</u> means that it can drill a hole……….",
+                options: [
+                    "<u class='kw'>Of maximum diameter 15 mm</u>",
+                    "In 15 mm thick plates",
+                    "None of the above"
+                ],
+                correctIndex: 0,
+                keywordsVi: "15 mm drilling machine (thông số quy cách máy khoan 15 mm = đường kính lỗ khoan tối đa 15 mm).",
+                explanationVi: "Ký hiệu máy khoan 15 mm chỉ đường kính lỗ lớn nhất mà máy có thể khoan được trên thép tiêu chuẩn."
+            },
+            {
+                id: 79,
+                oldRef: "Câu 3 - Phần 10",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "The <u class='kw'>cutting speed of a drill</u> depends upon the………….",
+                options: [
+                    "Material of drill",
+                    "Type of material to be drilled",
+                    "Quality of surface finish desired",
+                    "<u class='kw'>All of the above</u>"
+                ],
+                correctIndex: 3,
+                keywordsVi: "Material of drill (vật liệu mũi khoan), Type of material to be drilled (vật liệu phôi), surface finish (độ bóng bề mặt).",
+                explanationVi: "Vận tốc cắt khi khoan phụ thuộc đồng thời vào vật liệu mũi khoan, vật liệu phôi và yêu cầu độ bóng bề mặt lỗ → All of the above."
+            },
+            {
+                id: 80,
+                oldRef: "Câu 4 - Phần 10",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "In <u class='kw'>drilling operation</u>, work should be <u class='kw'>held by hand</u>.",
+                options: [
+                    "True",
+                    "<u class='kw'>False</u>"
+                ],
+                correctIndex: 1,
+                keywordsVi: "held by hand (giữ phôi bằng tay - rất nguy hiểm, bắt buộc phải kẹp chặt bằng ê-tô/đồ gá).",
+                explanationVi: "Sai (False). Tuyệt đối không giữ phôi bằng tay khi khoan vì mô-men xoắn có thể làm văng phôi gây tai nạn nghiêm trọng."
+            },
+            {
+                id: 81,
+                oldRef: "Câu 5 - Phần 10",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "The <u class='kw'>drilling machine</u> is important machine tool in a workshop.",
+                options: [
+                    "<u class='kw'>True</u>",
+                    "False"
+                ],
+                correctIndex: 0,
+                keywordsVi: "drilling machine (máy khoan), machine tool in a workshop (máy công cụ cơ bản trong phân xưởng).",
+                explanationVi: "Đúng (True). Máy khoan là một trong những máy công cụ cơ bản và quan trọng nhất trong mọi xưởng cơ khí."
+            },
+            {
+                id: 82,
+                oldRef: "Câu 6 - Phần 10",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "For <u class='kw'>drilling operation</u>, the drill rotates with…….pressure if job is held on earth.",
+                options: [
+                    "Upward",
+                    "<u class='kw'>Downward</u>",
+                    "45 degree inclined to both planes",
+                    "None of the mentioned"
+                ],
+                correctIndex: 1,
+                keywordsVi: "Downward pressure (lực ép/chạy dao hướng xuống dưới).",
+                explanationVi: "Trên máy khoan đứng thông thường, mũi khoan vừa quay vừa tiến với lực ép hướng xuống dưới (Downward)."
+            },
+            {
+                id: 83,
+                oldRef: "Câu 7 - Phần 10",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "<u class='kw'>Sensitive drilling machine</u> is capable of drilling holes up to …….. mm diameter.",
+                options: [
+                    "1.25 mm",
+                    "2.50 mm",
+                    "<u class='kw'>15.5 mm</u>",
+                    "30,0 mm"
+                ],
+                correctIndex: 2,
+                keywordsVi: "Sensitive drilling machine (máy khoan bàn/khoan nhạy đẩy tay), up to 15.5 mm (đường kính tối đa khoảng 15.5 mm).",
+                explanationVi: "Máy khoan bàn nhạy đẩy tay (Sensitive drilling machine) thường khoan được lỗ đường kính tối đa tới 15.5 mm."
+            },
+            {
+                id: 84,
+                oldRef: "Câu 8 - Phần 10",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "We <u class='kw'>can’t perform grinding</u> operation in a <u class='kw'>drilling machine</u>.",
+                options: [
+                    "<u class='kw'>True</u>",
+                    "False"
+                ],
+                correctIndex: 0,
+                keywordsVi: "grinding operation (nguyên công mài), drilling machine (máy khoan - không có tốc độ cao và độ cứng vững trục chính cho mài).",
+                explanationVi: "Đúng (True). Máy khoan không đủ tốc độ vòng quay cao và độ cứng vững hướng kính để thực hiện nguyên công mài."
+            },
+            {
+                id: 85,
+                oldRef: "Câu 9 - Phần 10",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "<u class='kw'>Portable drilling machine</u> is capable of drilling holes up to ……... mm diameter.",
+                options: [
+                    "1.25 mm",
+                    "2.50 mm",
+                    "<u class='kw'>12 mm</u>",
+                    "18 mm"
+                ],
+                correctIndex: 2,
+                keywordsVi: "Portable drilling machine (máy khoan cầm tay), up to 12 mm (khoan tối đa 12 mm).",
+                explanationVi: "Máy khoan cầm tay (Portable drilling machine) thông thường có khả năng khoan lỗ đường kính tới 12 mm."
+            },
+            {
+                id: 86,
+                oldRef: "Câu 10 - Phần 10",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "In <u class='kw'>deep hole drill</u>, <u class='kw'>high speed spindle</u>……….. .",
+                options: [
+                    "<u class='kw'>reduce the cutting force</u>",
+                    "increase the cutting force",
+                    "doesn’t affect the cutting force",
+                    "None of the mentioned"
+                ],
+                correctIndex: 0,
+                keywordsVi: "deep hole drill (khoan lỗ sâu), high speed spindle (trục chính tốc độ cao giúp giảm lực cắt).",
+                explanationVi: "Khi khoan lỗ sâu, trục chính quay tốc độ cao giúp giảm lượng chạy dao mỗi vòng và giảm lực cắt (reduce the cutting force), tránh gãy mũi khoan."
+            },
+            {
+                id: 87,
+                oldRef: "Câu 1 - Phần 11",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "A <u class='kw'>twist drill</u> is a............",
+                options: [
+                    "Side cutting tool",
+                    "Front cutting tool",
+                    "<u class='kw'>End cutting tool</u>",
+                    "None of the above"
+                ],
+                correctIndex: 2,
+                keywordsVi: "twist drill (mũi khoan ruột gà), End cutting tool (dụng cụ cắt ở phần đầu/đỉnh).",
+                explanationVi: "Mũi khoan ruột gà (Twist drill) thực hiện cắt gọt bằng hai lưỡi cắt chính ở phần đỉnh đầu mũi khoan (End cutting tool)."
+            },
+            {
+                id: 88,
+                oldRef: "Câu 2 - Phần 11",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "The operation of making a <u class='kw'>cone-shaped enlargement of the end of a hole</u> is know as…………….",
+                options: [
+                    "<u class='kw'>Counter-sinking</u>",
+                    "Counter-boring",
+                    "Trepanning",
+                    "Spot facing"
+                ],
+                correctIndex: 0,
+                keywordsVi: "cone-shaped enlargement of the end of a hole (khoét loe miệng lỗ hình côn để bắt vít đầu chìm), Counter-sinking (khoét vát mép côn).",
+                explanationVi: "Khoét loe miệng lỗ tạo hình nón cụt (cone-shaped) để chứa mũ vít đầu chìm gọi là Counter-sinking."
+            },
+            {
+                id: 89,
+                oldRef: "Câu 2b - Phần 11",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "A <u class='kw'>twist drill is specified</u> by its.............",
+                options: [
+                    "<u class='kw'>Shank, material and diameter</u>",
+                    "Shank, lip angle and size of flute",
+                    "Material, length of body and helix angle",
+                    "Any of the above"
+                ],
+                correctIndex: 0,
+                keywordsVi: "twist drill is specified by (quy cách gọi tên mũi khoan ruột gà), Shank, material and diameter (kiểu chuôi, vật liệu và đường kính).",
+                explanationVi: "Khi chọn/gọi quy cách mũi khoan ruột gà, người ta dựa vào kiểu chuôi (trụ/côn), vật liệu (HSS/Carbide) và đường kính."
+            },
+            {
+                id: 90,
+                oldRef: "Câu 3 - Phần 11",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "In <u class='kw'>drilling softer materials</u>, the <u class='kw'>cutting speed</u> is …………as compared to harder materials.",
+                options: [
+                    "Same",
+                    "Low",
+                    "<u class='kw'>High</u>",
+                    "None of the above"
+                ],
+                correctIndex: 2,
+                keywordsVi: "softer materials (vật liệu mềm hơn -> cắt dễ hơn nên dùng vận tốc cắt cao - High).",
+                explanationVi: "Khi khoan vật liệu mềm (như nhôm, đồng, thép mềm), nhiệt sinh ra ít hơn nên có thể dùng vận tốc cắt cao (High) hơn so với vật liệu cứng."
+            },
+            {
+                id: 91,
+                oldRef: "Câu 5 - Phần 11",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "The <u class='kw'>cutting speed for counter-boring</u> should be.......that of <u class='kw'>drilling operation</u>.",
+                options: [
+                    "Equal to",
+                    "<u class='kw'>Less than</u>",
+                    "Greater than",
+                    "None of the above"
+                ],
+                correctIndex: 1,
+                keywordsVi: "counter-boring (khoét bậc trụ), Less than (nhỏ hơn vận tốc khoan vì dao nhiều lưỡi cắt và đường kính lớn hơn).",
+                explanationVi: "Dao khoét bậc (counter-boring) có đường kính lớn hơn và nhiều lưỡi cắt cùng làm việc nên vận tốc cắt phải nhỏ hơn (Less than) khi khoan."
+            },
+            {
+                id: 92,
+                oldRef: "Câu 6 - Phần 11",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "<u class='kw'>Twist drill</u> are made of……………",
+                options: [
+                    "High speed steel",
+                    "Carbon steel",
+                    "Stainless steel",
+                    "<u class='kw'>Either (A) or (B)</u>"
+                ],
+                correctIndex: 3,
+                keywordsVi: "High speed steel (thép gió HSS), Carbon steel (thép cacbon dụng cụ).",
+                explanationVi: "Mũi khoan ruột gà thường được chế tạo từ thép gió (HSS) hoặc thép cacbon dụng cụ (Carbon tool steel) → Either (A) or (B)."
+            },
+            {
+                id: 93,
+                oldRef: "Câu 7 - Phần 11",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "In <u class='kw'>drilling operation</u>, the <u class='kw'>metal is removed by</u>.............",
+                options: [
+                    "Shearing",
+                    "Extrusion",
+                    "<u class='kw'>Shearing and extrusion</u>",
+                    "Shearing and compression"
+                ],
+                correctIndex: 2,
+                keywordsVi: "Shearing and extrusion (cắt trượt ở lưỡi cắt chính và ép đùn tại lưỡi cắt ngang chisel edge).",
+                explanationVi: "Khi khoan, hai lưỡi cắt chính cắt kim loại bằng biến dạng trượt (shearing), còn phần lưỡi cắt ngang ở tâm ép đùn kim loại (extrusion)."
+            },
+            {
+                id: 94,
+                oldRef: "Câu 8 - Phần 11",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "In <u class='kw'>deep hole drill machine</u>, the <u class='kw'>tool is</u>................",
+                options: [
+                    "long",
+                    "slender",
+                    "<u class='kw'>long and slender</u>",
+                    "none of the mentioned"
+                ],
+                correctIndex: 2,
+                keywordsVi: "deep hole drill machine (máy khoan lỗ sâu), long and slender (dao dài và mảnh).",
+                explanationVi: "Để gia công lỗ có tỷ lệ chiều sâu/đường kính lớn, mũi khoan lỗ sâu có đặc điểm dài và mảnh (long and slender)."
+            },
+            {
+                id: 95,
+                oldRef: "Câu 9 - Phần 11",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "<u class='kw'>Counter boring</u> is done for................",
+                options: [
+                    "<u class='kw'>Accommodating socket head Bolts</u>",
+                    "Finishing bored holes",
+                    "Enlarging holes to accurate size",
+                    "Deburring hole ends"
+                ],
+                correctIndex: 0,
+                keywordsVi: "Counter boring (khoét lỗ bậc trụ), Accommodating socket head Bolts (tạo bậc chìm chứa đầu bu-lông lục giác chìm).",
+                explanationVi: "Khoét lỗ bậc trụ (Counter boring) tạo phần lỗ bậc đường kính lớn hơn ở miệng để chứa đầu bu-lông trụ / lục giác chìm."
+            },
+            {
+                id: 96,
+                oldRef: "Câu 10 - Phần 11",
+                part: 10,
+                partName: "Chủ đề 10: Nguyên công Khoan & Mũi khoan (Drilling & Twist Drills)",
+                questionHtml: "tool which is used to <u class='kw'>enlarge a previously drilled hole</u> is known as ..............",
+                options: [
+                    "<u class='kw'>Boring tool</u>",
+                    "Turning tool",
+                    "Form tool",
+                    "Facing tool"
+                ],
+                correctIndex: 0,
+                keywordsVi: "enlarge a previously drilled hole (mở rộng lỗ đã khoan trước đó), Boring tool (dao doa/tiện lỗ).",
+                explanationVi: "Dụng cụ dùng để mở rộng và sửa thẳng tâm lỗ đã khoan hoặc đúc sẵn là dao tiện lỗ/doa lỗ (Boring tool)."
+            },
+
+            // --- CHỦ ĐỀ 11: NGUYÊN CÔNG DOA / TIỆN LỖ - BORING (Câu 97 - 104) ---
+            {
+                id: 97,
+                oldRef: "Câu 1 - Phần 12",
+                part: 11,
+                partName: "Chủ đề 11: Nguyên công Doa / Tiện lỗ (Boring Operations)",
+                questionHtml: "What does <u class='kw'>boring</u> mean?",
+                options: [
+                    "a process of making a hole in an object",
+                    "<u class='kw'>a process of enlarging a hole which is already in an object</u>",
+                    "a process of finishing an existing hole very smoothly and accurately in size",
+                    "None of the above"
+                ],
+                correctIndex: 1,
+                keywordsVi: "boring (tiện lỗ / doa lỗ), enlarging a hole which is already in an object (mở rộng lỗ có sẵn).",
+                explanationVi: "Boring là nguyên công mở rộng kích thước và hiệu chỉnh vị trí tâm của một lỗ đã được tạo sẵn từ trước."
+            },
+            {
+                id: 98,
+                oldRef: "Câu 2 - Phần 12",
+                part: 11,
+                partName: "Chủ đề 11: Nguyên công Doa / Tiện lỗ (Boring Operations)",
+                questionHtml: "<u class='kw'>Boring</u> is done with the help of a <u class='kw'>tool</u> known as………….",
+                options: [
+                    "Taps",
+                    "<u class='kw'>boring cutter</u>",
+                    "cutting tool",
+                    "twist drill"
+                ],
+                correctIndex: 1,
+                keywordsVi: "boring cutter (dao tiện lỗ / dao doa).",
+                explanationVi: "Nguyên công Boring được thực hiện bằng dao tiện lỗ chuyên dụng (boring cutter / boring bar)."
+            },
+            {
+                id: 99,
+                oldRef: "Câu 3 - Phần 12",
+                part: 11,
+                partName: "Chủ đề 11: Nguyên công Doa / Tiện lỗ (Boring Operations)",
+                questionHtml: "In a <u class='kw'>horizontal boring machine</u>, the …….. is that part of machine which is <u class='kw'>fitted on the floor of the shop & has a box-like casting</u>",
+                options: [
+                    "<u class='kw'>Bed</u>",
+                    "Headstock",
+                    "Carriage",
+                    "None of the above"
+                ],
+                correctIndex: 0,
+                keywordsVi: "fitted on the floor of the shop & has a box-like casting (đặt trên sàn xưởng, đúc dạng hộp), Bed (thân/bệ máy).",
+                explanationVi: "Trên máy doa ngang, thân băng máy (Bed) là khối đúc dạng hộp đặt cố định trên nền xưởng để đỡ các cụm khác."
+            },
+            {
+                id: 100,
+                oldRef: "Câu 4 - Phần 12",
+                part: 11,
+                partName: "Chủ đề 11: Nguyên công Doa / Tiện lỗ (Boring Operations)",
+                questionHtml: "The <u class='kw'>table</u> is usually <u class='kw'>mounted on</u> the……………",
+                options: [
+                    "Tailstock",
+                    "<u class='kw'>Saddle</u>",
+                    "Headstock",
+                    "None of the above"
+                ],
+                correctIndex: 1,
+                keywordsVi: "table (bàn máy), mounted on the Saddle (lắp trên bàn trượt ngang/xe dao).",
+                explanationVi: "Bàn gá phôi (table) của máy doa ngang được lắp trượt trên bàn xe dao (Saddle)."
+            },
+            {
+                id: 101,
+                oldRef: "Câu 5 - Phần 12",
+                part: 11,
+                partName: "Chủ đề 11: Nguyên công Doa / Tiện lỗ (Boring Operations)",
+                questionHtml: "The <u class='kw'>main purpose of a boring operation</u>, as compared to drilling, is to.................",
+                options: [
+                    "Drill a hole",
+                    "Finish the drilled hole",
+                    "Correct the hole",
+                    "<u class='kw'>Enlarge the existing hole</u>"
+                ],
+                correctIndex: 3,
+                keywordsVi: "main purpose of a boring operation (mục đích chính của tiện/doa lỗ), Enlarge the existing hole (mở rộng lỗ hiện có).",
+                explanationVi: "So với khoan (tạo lỗ mới), mục đích chính của Boring là mở rộng lỗ đã có sẵn (Enlarge the existing hole)."
+            },
+            {
+                id: 102,
+                oldRef: "Câu 6 - Phần 12",
+                part: 11,
+                partName: "Chủ đề 11: Nguyên công Doa / Tiện lỗ (Boring Operations)",
+                questionHtml: "The <u class='kw'>boring machine</u> uses………………….",
+                options: [
+                    "Multi-point-cutting tool",
+                    "<u class='kw'>Single-point-cutting tool</u>",
+                    "Cutting tool",
+                    "None of the above"
+                ],
+                correctIndex: 1,
+                keywordsVi: "boring machine (máy doa/tiện lỗ), Single-point-cutting tool (dụng cụ cắt một lưỡi cắt).",
+                explanationVi: "Nguyên công tiện lỗ trên máy doa sử dụng dao cắt một lưỡi cắt (Single-point-cutting tool) gắn trên trục doa."
+            },
+            {
+                id: 103,
+                oldRef: "Câu 7 - Phần 12",
+                part: 11,
+                partName: "Chủ đề 11: Nguyên công Doa / Tiện lỗ (Boring Operations)",
+                questionHtml: "In a <u class='kw'>boring machine</u>, <u class='kw'>headstock and the end supporting block</u> may be moved.............",
+                options: [
+                    "<u class='kw'>Up and down on the column</u>",
+                    "Sideways on the column",
+                    "Inclined",
+                    "None of the above"
+                ],
+                correctIndex: 0,
+                keywordsVi: "headstock and the end supporting block (ụ trục chính và giá đỡ đầu trục dao), Up and down on the column (di chuyển lên xuống dọc theo trụ đứng).",
+                explanationVi: "Ụ trục chính và giá đỡ đầu trục dao di chuyển đồng bộ lên xuống dọc theo trụ đứng (Up and down on the column) để chỉnh tâm lỗ theo phương đứng."
+            },
+            {
+                id: 104,
+                oldRef: "Câu 8 - Phần 12",
+                part: 11,
+                partName: "Chủ đề 11: Nguyên công Doa / Tiện lỗ (Boring Operations)",
+                questionHtml: "The <u class='kw'>workpiece motion and tool motion</u> respectively in a <u class='kw'>horizontal boring machine</u> are…………..",
+                options: [
+                    "Stationary and rotational",
+                    "Rotational and translational",
+                    "Translational and rotational",
+                    "<u class='kw'>Stationary and rotational with translation</u>"
+                ],
+                correctIndex: 3,
+                keywordsVi: "workpiece motion (phôi đứng yên - Stationary), tool motion (dao vừa quay vừa tịnh tiến - rotational with translation).",
+                explanationVi: "Trên máy doa ngang, phôi được kẹp đứng yên trên bàn máy (Stationary), còn trục dao vừa quay tròn vừa tịnh tiến dọc trục (rotational with translation)."
+            }
+        ];
+
+        // ============================================================================
+        // QUẢN LÝ TRẠNG THÁI & LƯU TRỮ ĐÁP ÁN TÙY CHỈNH (LOCALSTORAGE)
+        // ============================================================================
+        const STORAGE_KEY = "mp_custom_answers_v2_104";
+        let questions = JSON.parse(JSON.stringify(defaultQuestionsData));
+
+        function loadCustomAnswers() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const map = JSON.parse(saved);
+                    questions.forEach(q => {
+                        if (typeof map[q.id] === "number") {
+                            q.correctIndex = map[q.id];
+                        }
+                    });
+                }
+            } catch (e) {
+                console.warn("Không thể đọc localStorage:", e);
+            }
+        }
+
+        function saveCustomAnswer(questionId, newCorrectIndex) {
+            const q = questions.find(item => item.id === questionId);
+            if (!q) return;
+            q.correctIndex = newCorrectIndex;
+
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                const map = saved ? JSON.parse(saved) : {};
+                map[questionId] = newCorrectIndex;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+            } catch (e) {
+                console.warn("Không thể lưu localStorage:", e);
+            }
+
+            renderStudyList();
+            showToast(`Đã đổi đáp án tô đỏ của Câu ${questionId} thành ${['A','B','C','D'][newCorrectIndex]}!`);
+        }
+
+        // Đang mở khung sửa đáp án cho câu nào
+        let editingQuestionId = null;
+
+        function toggleEditAnswerMode(qId) {
+            editingQuestionId = (editingQuestionId === qId) ? null : qId;
+            renderStudyList();
+        }
+
+        // ============================================================================
+        // CHUYỂN TAB GIAO DIỆN
+        // ============================================================================
+        function switchTab(tabName) {
+            const tabs = ['study', 'quiz', 'exam'];
+            tabs.forEach(t => {
+                const section = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tabName) {
+                    section.classList.remove('hidden');
+                    btn.className = "flex-1 md:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-blue-600 shadow-sm";
+                } else {
+                    section.classList.add('hidden');
+                    btn.className = "flex-1 md:flex-initial px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900";
+                }
+            });
+
+            if (tabName === 'quiz' && quizQueue.length === 0) {
+                initQuizSession();
+            }
+            if (tabName === 'exam' && examQuestions.length === 0) {
+                startNewExam();
+            }
+        }
+
+        // ============================================================================
+        // TAB 1: HIỂN THỊ DANH SÁCH 46 CÂU & TỪ KHÓA GẠCH CHÂN
+        // ============================================================================
+        const optionLetters = ['A', 'B', 'C', 'D'];
+
+        function getTailstockDiagramHtml() {
+            return `
+                <div class="my-3 p-3.5 bg-slate-50 border border-slate-200 rounded-xl flex flex-col items-center">
+                    <svg viewBox="0 0 460 155" class="w-full max-w-md h-auto">
+                        <!-- Băng máy (Lathe Bed) -->
+                        <rect x="15" y="128" width="430" height="16" rx="3" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+                        <!-- Đế ụ động (Tailstock Base) -->
+                        <path d="M125 128 L335 128 L325 104 L135 104 Z" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+                        <!-- Thân ụ động (Tailstock Body) -->
+                        <path d="M145 104 L315 104 L305 42 L155 42 Z" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+                        <!-- Nòng ụ động TÔ MÀU XANH DƯƠNG (Tailstock Spindle in Blue) -->
+                        <rect x="65" y="54" width="120" height="24" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+                        <text x="125" y="70" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">BLUE PART</text>
+                        <!-- Mũi tâm (Dead Centre) -->
+                        <polygon points="32,66 65,56 65,76" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
+                        <!-- Tay hãm nòng (Barrel Lock) -->
+                        <line x1="172" y1="42" x2="184" y2="16" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="184" cy="14" r="5" fill="#475569"/>
+                        <!-- Tay quay ụ động (Handwheel) -->
+                        <line x1="310" y1="66" x2="345" y2="66" stroke="#334155" stroke-width="5"/>
+                        <ellipse cx="352" cy="66" rx="9" ry="34" fill="none" stroke="#1e293b" stroke-width="4"/>
+                        <line x1="361" y1="45" x2="378" y2="45" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <span class="text-xs text-slate-500 mt-1 font-medium">Sơ đồ minh họa Tailstock (Chi tiết tô màu xanh dương: <strong>Tailstock spindle</strong>)</span>
+                </div>
+            `;
+        }
+
+        function stripHtml(html) {
+            const tmp = document.createElement("DIV");
+            tmp.innerHTML = html;
+            return tmp.textContent || tmp.innerText || "";
+        }
+
+        function renderStudyList() {
+            const container = document.getElementById('study-list-container');
+            const searchVal = (document.getElementById('search-input').value || '').trim().toLowerCase();
+            const catVal = document.getElementById('category-filter').value;
+            const showUnderline = document.getElementById('toggle-underline').checked;
+            const showRedAnswer = document.getElementById('toggle-red-answer').checked;
+            const showExplanation = document.getElementById('toggle-explanation').checked;
+
+            container.className = `space-y-4 ${showUnderline ? 'show-keywords' : 'hide-keywords'}`;
+
+            const filtered = questions.filter(q => {
+                if (catVal !== 'all' && String(q.part) !== catVal) return false;
+                if (!searchVal) return true;
+                const plainQ = stripHtml(q.questionHtml).toLowerCase();
+                const plainOpts = q.options.map(o => stripHtml(o).toLowerCase()).join(' ');
+                const kwVi = q.keywordsVi.toLowerCase();
+                const expVi = q.explanationVi.toLowerCase();
+                return plainQ.includes(searchVal) ||
+                       plainOpts.includes(searchVal) ||
+                       kwVi.includes(searchVal) ||
+                       expVi.includes(searchVal) ||
+                       `question ${q.id}`.includes(searchVal) ||
+                       `câu ${q.id}`.includes(searchVal);
+            });
+
+            document.getElementById('study-count-badge').textContent = `Đang hiển thị: ${filtered.length} / ${questions.length} câu`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500">
+                        Không tìm thấy câu hỏi nào khớp với từ khóa tìm kiếm của bạn.
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+            let currentPart = null;
+
+            filtered.forEach(q => {
+                // Render tiêu đề phân nhóm nếu đổi phần
+                if (q.part !== currentPart) {
+                    currentPart = q.part;
+                    html += `
+                        <div class="pt-3 pb-1 flex items-center gap-3">
+                            <span class="px-3.5 py-1.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-bold shadow-sm">
+                                ${q.partName}
+                            </span>
+                            <div class="h-px bg-slate-200 flex-1"></div>
+                        </div>
+                    `;
+                }
+
+                const isEditing = (editingQuestionId === q.id);
+
+                // Danh sách đáp án A, B, C, D
+                let optionsHtml = '';
+                q.options.forEach((optText, idx) => {
+                    const isCorrect = (idx === q.correctIndex);
+                    const letter = optionLetters[idx];
+
+                    if (isEditing) {
+                        optionsHtml += `
+                            <button onclick="saveCustomAnswer(${q.id}, ${idx}); editingQuestionId = null;"
+                                class="w-full text-left p-3 rounded-xl border-2 transition flex items-center justify-between ${isCorrect ? 'border-red-500 bg-red-50 text-red-700 font-bold' : 'border-slate-200 hover:border-blue-400 bg-slate-50 text-slate-700'}">
+                                <span>${letter}. ${optText}</span>
+                                <span class="text-xs px-2 py-0.5 rounded bg-white border ${isCorrect ? 'border-red-300 text-red-600' : 'border-slate-300 text-slate-500'}">
+                                    ${isCorrect ? 'Đang chọn làm đáp án đỏ' : 'Bấm để chọn làm đáp án đỏ'}
+                                </span>
+                            </button>
+                        `;
+                    } else {
+                        const redClass = (showRedAnswer && isCorrect)
+                            ? "border-red-300 bg-red-50/80 text-red-600 font-bold shadow-sm"
+                            : "border-slate-200/80 bg-slate-50/60 text-slate-700";
+
+                        optionsHtml += `
+                            <div class="p-3 rounded-xl border ${redClass} flex items-start justify-between gap-2 transition">
+                                <div class="text-sm sm:text-base leading-relaxed">
+                                    <span class="font-semibold mr-1">${letter}.</span>
+                                    <span>${optText}</span>
+                                </div>
+                                ${(showRedAnswer && isCorrect) ? `<span class="shrink-0 text-xs font-bold px-2 py-0.5 rounded-md bg-red-100 text-red-700 border border-red-200">Đáp án</span>` : ''}
+                            </div>
+                        `;
+                    }
+                });
+
+                html += `
+                    <article class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm hover:border-slate-300 transition">
+                        <!-- Card Header -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-lg bg-slate-900 text-white font-bold text-xs sm:text-sm">
+                                    Question ${q.id}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-medium text-xs border border-slate-200" title="Số thứ tự cũ trước khi đánh số lại">
+                                    Gốc: ${q.oldRef}
+                                </span>
+                            </div>
+
+                            <button onclick="toggleEditAnswerMode(${q.id})" class="text-xs font-semibold px-2.5 py-1 rounded-lg border ${isEditing ? 'bg-amber-100 border-amber-300 text-amber-900' : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'} transition">
+                                ${isEditing ? '✕ Đóng sửa đáp án' : '✏️ Sửa đáp án đỏ'}
+                            </button>
+                        </div>
+
+                        <!-- Question Stem -->
+                        <h3 class="text-base sm:text-lg font-semibold text-slate-900 mb-3 leading-relaxed">
+                            <span class="text-blue-600 font-bold mr-1">Question ${q.id}:</span>
+                            ${q.questionHtml}
+                        </h3>
+
+                        ${q.hasTailstockDiagram ? getTailstockDiagramHtml() : ''}
+
+                        <!-- Options Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+                            ${optionsHtml}
+                        </div>
+
+                        <!-- Vietnamese Keyword & Explanation Box -->
+                        ${showExplanation ? `
+                            <div class="mt-4 pt-3.5 border-t border-slate-100 bg-blue-50/50 rounded-xl p-3.5 text-xs sm:text-sm space-y-1.5">
+                                <div class="text-slate-800">
+                                    <span class="font-bold text-blue-700">🔑 Từ khóa gạch chân:</span>
+                                    <span>${q.keywordsVi}</span>
+                                </div>
+                                <div class="text-slate-600">
+                                    <span class="font-semibold text-slate-700">💡 Giải thích nhanh:</span>
+                                    <span>${q.explanationVi}</span>
+                                </div>
+                            </div>
+                        ` : ''}
+                    </article>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // ============================================================================
+        // CHỨC NĂNG COPY TOÀN BỘ 46 CÂU ĐÃ ĐÁNH SỐ LẠI & GẠCH CHÂN SANG WORD
+        // ============================================================================
+        function copyFormattedDocument() {
+            let richHtml = `<div style="font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5;">`;
+            let plainText = "";
+
+            questions.forEach(q => {
+                // Chuyển <u> trong câu hỏi thành thẻ <u> chuẩn cho Word
+                const cleanQHtml = q.questionHtml.replace(/class=['"]kw['"]/g, '');
+                richHtml += `<p style="margin-bottom: 4pt;"><b>Question ${q.id}:</b> ${cleanQHtml}</p>`;
+                plainText += `Question ${q.id}: ${stripHtml(q.questionHtml)}\n`;
+
+                q.options.forEach((opt, idx) => {
+                    const letter = optionLetters[idx];
+                    const cleanOptHtml = opt.replace(/class=['"]kw['"]/g, '');
+                    if (idx === q.correctIndex) {
+                        richHtml += `<p style="margin: 2pt 0 2pt 16pt; color: #dc2626; font-weight: bold;">${letter}. ${cleanOptHtml}</p>`;
+                        plainText += `${letter}. ${stripHtml(opt)} [ĐÁP ÁN ĐỎ]\n`;
+                    } else {
+                        richHtml += `<p style="margin: 2pt 0 2pt 16pt;">${letter}. ${cleanOptHtml}</p>`;
+                        plainText += `${letter}. ${stripHtml(opt)}\n`;
+                    }
+                });
+
+                richHtml += `<br/>`;
+                plainText += `\n`;
+            });
+
+            richHtml += `</div>`;
+
+            // Tạo vùng tạm để copy cả định dạng HTML (in đỏ + gạch chân) vào Word
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = richHtml;
+            tempDiv.style.position = 'fixed';
+            tempDiv.style.left = '-9999px';
+            document.body.appendChild(tempDiv);
+
+            const range = document.createRange();
+            range.selectNodeContents(tempDiv);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+
+            try {
+                document.execCommand('copy');
+                showToast(`Đã copy toàn bộ ${questions.length} câu (kèm gạch chân & tô đỏ đáp án) để dán vào Word!`);
+            } catch (err) {
+                console.error(err);
+            }
+
+            selection.removeAllRanges();
+            document.body.removeChild(tempDiv);
+        }
+
+        // ============================================================================
+        // TAB 2: LUYỆN TẬP TỪNG CÂU (INTERACTIVE QUIZ / FLASHCARD)
+        // ============================================================================
+        let quizQueue = [];
+        let quizCurrentIndex = 0;
+        let quizUserAnswers = {}; // { questionId: selectedOptionIndex }
+
+        function initQuizSession() {
+            const cat = document.getElementById('quiz-category-select').value;
+            quizQueue = questions.filter(q => cat === 'all' || String(q.part) === cat);
+            quizCurrentIndex = 0;
+            quizUserAnswers = {};
+            updateQuizStatsAndRender();
+        }
+
+        function shuffleQuizSession() {
+            for (let i = quizQueue.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [quizQueue[i], quizQueue[j]] = [quizQueue[j], quizQueue[i]];
+            }
+            quizCurrentIndex = 0;
+            quizUserAnswers = {};
+            updateQuizStatsAndRender();
+            showToast("Đã trộn ngẫu nhiên thứ tự câu hỏi!");
+        }
+
+        function retryWrongQuizQuestions() {
+            const wrongList = quizQueue.filter(q => {
+                const ans = quizUserAnswers[q.id];
+                return typeof ans === 'number' && ans !== q.correctIndex;
+            });
+            if (wrongList.length === 0) return;
+            quizQueue = wrongList;
+            quizCurrentIndex = 0;
+            quizUserAnswers = {};
+            updateQuizStatsAndRender();
+            showToast(`Đang ôn lại ${wrongList.length} câu trả lời sai!`);
+        }
+
+        function selectQuizAnswer(qId, optionIdx) {
+            if (typeof quizUserAnswers[qId] === 'number') return; // Đã trả lời rồi
+            quizUserAnswers[qId] = optionIdx;
+            updateQuizStatsAndRender();
+        }
+
+        function goToQuizIndex(idx) {
+            if (idx >= 0 && idx < quizQueue.length) {
+                quizCurrentIndex = idx;
+                updateQuizStatsAndRender();
+            }
+        }
+
+        function updateQuizStatsAndRender() {
+            let correctCount = 0;
+            let wrongCount = 0;
+
+            quizQueue.forEach(q => {
+                const userAns = quizUserAnswers[q.id];
+                if (typeof userAns === 'number') {
+                    if (userAns === q.correctIndex) correctCount++;
+                    else wrongCount++;
+                }
+            });
+
+            document.getElementById('quiz-score-correct').textContent = correctCount;
+            document.getElementById('quiz-score-wrong').textContent = wrongCount;
+
+            const retryBtn = document.getElementById('btn-retry-wrong');
+            document.getElementById('wrong-count-num').textContent = wrongCount;
+            if (wrongCount > 0) retryBtn.classList.remove('hidden');
+            else retryBtn.classList.add('hidden');
+
+            const total = quizQueue.length;
+            const answeredCount = correctCount + wrongCount;
+            const progressPercent = total > 0 ? Math.max(3, Math.round((answeredCount / total) * 100)) : 0;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPercent}%`;
+            document.getElementById('quiz-progress-text').textContent = `Câu ${quizCurrentIndex + 1} / ${total} (Đã làm: ${answeredCount}/${total})`;
+
+            // Render lưới nút số thứ tự câu
+            const navGrid = document.getElementById('quiz-nav-grid');
+            navGrid.innerHTML = quizQueue.map((q, idx) => {
+                const ua = quizUserAnswers[q.id];
+                const isCurrent = (idx === quizCurrentIndex);
+                let colorClass = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+
+                if (typeof ua === 'number') {
+                    if (ua === q.correctIndex) {
+                        colorClass = "bg-emerald-500 text-white border-emerald-600";
+                    } else {
+                        colorClass = "bg-rose-500 text-white border-rose-600";
+                    }
+                }
+                const ringClass = isCurrent ? "ring-2 ring-blue-600 ring-offset-1 font-bold" : "";
+
+                return `
+                    <button onclick="goToQuizIndex(${idx})" class="w-8 h-8 rounded-lg text-xs border transition ${colorClass} ${ringClass}">
+                        ${q.id}
+                    </button>
+                `;
+            }).join('');
+
+            renderCurrentQuizCard();
+        }
+
+        function renderCurrentQuizCard() {
+            const container = document.getElementById('quiz-card-container');
+            if (quizQueue.length === 0) {
+                container.innerHTML = `<p class="text-center text-slate-500">Không có câu hỏi nào.</p>`;
+                return;
+            }
+
+            const q = quizQueue[quizCurrentIndex];
+            const userAns = quizUserAnswers[q.id];
+            const hasAnswered = (typeof userAns === 'number');
+
+            // Khi CHƯA chọn đáp án: loại bỏ hoàn toàn gạch chân từ chuyên ngành trong cả câu hỏi và đáp án
+            const displayQuestionHtml = hasAnswered ? q.questionHtml : stripHtml(q.questionHtml);
+
+            let optionsHtml = '';
+            q.options.forEach((optText, idx) => {
+                const letter = optionLetters[idx];
+                let btnStyle = "border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 text-slate-800";
+                let badgeHtml = "";
+
+                if (hasAnswered) {
+                    if (idx === q.correctIndex) {
+                        btnStyle = "border-red-500 bg-red-50 text-red-700 font-bold shadow-sm";
+                        badgeHtml = `<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-red-600 text-white shrink-0">✓ Đáp án đỏ</span>`;
+                    } else if (idx === userAns && userAns !== q.correctIndex) {
+                        btnStyle = "border-slate-400 bg-slate-200 text-slate-700 line-through";
+                        badgeHtml = `<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-700 text-white shrink-0">✕ Bạn chọn sai</span>`;
+                    } else {
+                        btnStyle = "border-slate-200 bg-white text-slate-500 opacity-80";
+                    }
+                }
+
+                // Chỉ hiển thị gạch chân từ khóa chuyên ngành SAU KHI người dùng đã chọn đáp án
+                const displayOpt = hasAnswered ? optText : stripHtml(optText);
+
+                optionsHtml += `
+                    <button onclick="selectQuizAnswer(${q.id}, ${idx})" ${hasAnswered ? 'disabled' : ''}
+                        class="w-full text-left p-4 rounded-xl border-2 transition flex items-center justify-between gap-3 ${btnStyle}">
+                        <span class="text-sm sm:text-base">
+                            <strong class="mr-1.5">${letter}.</strong> ${displayOpt}
+                        </span>
+                        ${badgeHtml}
+                    </button>
+                `;
+            });
+
+            // Chỉ bật class 'show-keywords' khi đã trả lời
+            container.className = `bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 ${hasAnswered ? 'show-keywords' : 'hide-keywords'}`;
+
+            container.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold text-xs sm:text-sm">
+                            Question ${q.id}
+                        </span>
+                        <span class="text-xs text-slate-500 font-medium bg-slate-100 px-2.5 py-1 rounded-lg">
+                            ${q.partName} (Gốc: ${q.oldRef})
+                        </span>
+                    </div>
+                    <span class="text-xs font-semibold ${hasAnswered ? 'text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg' : 'text-slate-400'}">
+                        ${hasAnswered ? '🔓 Đã mở khóa gạch chân từ chuyên ngành & giải thích' : 'Phím tắt: Bấm phím A/B/C/D hoặc click chọn đáp án'}
+                    </span>
+                </div>
+
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-4 leading-relaxed">
+                    <span class="text-blue-600 mr-1">Question ${q.id}:</span> ${displayQuestionHtml}
+                </h3>
+
+                ${q.hasTailstockDiagram ? getTailstockDiagramHtml() : ''}
+
+                <div class="space-y-3 mt-4">
+                    ${optionsHtml}
+                </div>
+
+                ${hasAnswered ? `
+                    <div class="mt-6 p-4 rounded-xl border ${userAns === q.correctIndex ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}">
+                        <div class="font-bold text-sm sm:text-base mb-1.5 ${userAns === q.correctIndex ? 'text-emerald-800' : 'text-rose-800'}">
+                            ${userAns === q.correctIndex ? '🎉 Chính xác! Bạn đã nhớ đúng câu này.' : `💡 Chưa chính xác! Đáp án tô đỏ đúng là ${optionLetters[q.correctIndex]}.`}
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-800 mt-1.5 leading-relaxed">
+                            <strong class="text-blue-700">🔑 Từ khóa chuyên ngành (vừa được gạch chân ở trên):</strong> ${q.keywordsVi}
+                        </p>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                            <strong>📖 Giải thích:</strong> ${q.explanationVi}
+                        </p>
+                    </div>
+                ` : ''}
+
+                <!-- Navigation Footer -->
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <button onclick="goToQuizIndex(${quizCurrentIndex - 1})" ${quizCurrentIndex === 0 ? 'disabled' : ''}
+                        class="px-4 py-2.5 rounded-xl border border-slate-200 font-semibold text-xs sm:text-sm ${quizCurrentIndex === 0 ? 'text-slate-300 cursor-not-allowed' : 'text-slate-700 hover:bg-slate-100'}">
+                        ← Câu trước
+                    </button>
+
+                    <button onclick="goToQuizIndex(${quizCurrentIndex + 1})" ${quizCurrentIndex === quizQueue.length - 1 ? 'disabled' : ''}
+                        class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-sm ${quizCurrentIndex === quizQueue.length - 1 ? 'opacity-50 cursor-not-allowed' : ''}">
+                        Câu tiếp theo →
+                    </button>
+                </div>
+            `;
+        }
+
+        // ============================================================================
+        // TAB 3: THI THỬ (EXAM MODE)
+        // ============================================================================
+        let examQuestions = [];
+        let examUserSelections = {};
+        let examSubmitted = false;
+        let examTimerInterval = null;
+        let examSecondsRemaining = 45 * 60;
+
+        function startNewExam() {
+            const count = parseInt(document.getElementById('exam-count-select').value, 10) || questions.length;
+            const pool = [...questions];
+
+            if (count < questions.length) {
+                for (let i = pool.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [pool[i], pool[j]] = [pool[j], pool[i]];
+                }
+                examQuestions = pool.slice(0, count);
+            } else {
+                examQuestions = pool;
+            }
+
+            examUserSelections = {};
+            examSubmitted = false;
+
+            document.getElementById('exam-result-banner').classList.add('hidden');
+            document.getElementById('btn-submit-exam').classList.remove('hidden');
+            document.getElementById('exam-status-subtitle').textContent = `Đang làm bài: ${examQuestions.length} câu hỏi. Khi làm bài sẽ ẩn gạch chân gợi ý để kiểm tra thực lực.`;
+
+            // Khởi tạo đồng hồ đếm ngược
+            clearInterval(examTimerInterval);
+            examSecondsRemaining = count >= 100 ? 90 * 60 : (count === 50 ? 45 * 60 : 25 * 60);
+            updateExamTimerDisplay();
+            examTimerInterval = setInterval(() => {
+                if (examSubmitted) return;
+                examSecondsRemaining--;
+                updateExamTimerDisplay();
+                if (examSecondsRemaining <= 0) {
+                    clearInterval(examTimerInterval);
+                    submitExam();
+                }
+            }, 1000);
+
+            renderExamQuestions();
+        }
+
+        function updateExamTimerDisplay() {
+            const mins = String(Math.floor(examSecondsRemaining / 60)).padStart(2, '0');
+            const secs = String(examSecondsRemaining % 60).padStart(2, '0');
+            document.getElementById('exam-timer-display').textContent = `${mins}:${secs}`;
+        }
+
+        function selectExamOption(qId, optIdx) {
+            if (examSubmitted) return;
+            examUserSelections[qId] = optIdx;
+            renderExamQuestions();
+        }
+
+        function submitExam() {
+            if (examSubmitted) return;
+            examSubmitted = true;
+            clearInterval(examTimerInterval);
+
+            let correct = 0;
+            examQuestions.forEach(q => {
+                if (examUserSelections[q.id] === q.correctIndex) correct++;
+            });
+
+            const total = examQuestions.length;
+            const score10 = ((correct / total) * 10).toFixed(2);
+            const percent = Math.round((correct / total) * 100);
+
+            const banner = document.getElementById('exam-result-banner');
+            banner.classList.remove('hidden');
+            banner.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 font-bold text-xs uppercase">Kết quả bài thi thử</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+                            Điểm số: <span class="text-blue-600">${score10} / 10</span> (${correct}/${total} câu đúng - ${percent}%)
+                        </h3>
+                        <p class="text-sm text-slate-600 mt-1">
+                            Các từ khóa chuyên ngành gạch chân và giải thích chi tiết đã được mở khóa bên dưới để bạn rà soát lại các câu làm sai.
+                        </p>
+                    </div>
+                    <button onclick="startNewExam()" class="self-start md:self-center px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-sm">
+                        🔄 Làm lại đề mới
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('btn-submit-exam').classList.add('hidden');
+            renderExamQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderExamQuestions() {
+            const container = document.getElementById('exam-questions-container');
+            container.className = `space-y-4 ${examSubmitted ? 'show-keywords' : 'hide-keywords'}`;
+
+            container.innerHTML = examQuestions.map((q, index) => {
+                const selected = examUserSelections[q.id];
+                const isAnswered = (typeof selected === 'number');
+
+                const optionsHtml = q.options.map((optText, idx) => {
+                    const letter = optionLetters[idx];
+                    let style = "border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-800";
+
+                    if (!examSubmitted) {
+                        if (selected === idx) {
+                            style = "border-blue-600 bg-blue-50 text-blue-900 font-semibold ring-1 ring-blue-600";
+                        }
+                    } else {
+                        if (idx === q.correctIndex) {
+                            style = "border-red-500 bg-red-50 text-red-700 font-bold";
+                        } else if (selected === idx && selected !== q.correctIndex) {
+                            style = "border-slate-400 bg-slate-200 text-slate-600 line-through";
+                        } else {
+                            style = "border-slate-200 bg-white text-slate-400";
+                        }
+                    }
+
+                    return `
+                        <button onclick="selectExamOption(${q.id}, ${idx})" ${examSubmitted ? 'disabled' : ''}
+                            class="w-full text-left p-3 rounded-xl border transition flex items-center justify-between gap-2 text-sm sm:text-base ${style}">
+                            <span><strong>${letter}.</strong> ${optText}</span>
+                            ${(examSubmitted && idx === q.correctIndex) ? `<span class="text-xs font-bold px-2 py-0.5 rounded bg-red-600 text-white shrink-0">Đáp án đỏ</span>` : ''}
+                        </button>
+                    `;
+                }).join('');
+
+                let statusBadge = `<span class="text-xs font-medium text-slate-400">Chưa chọn</span>`;
+                if (!examSubmitted && isAnswered) {
+                    statusBadge = `<span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-md">Đã chọn ${optionLetters[selected]}</span>`;
+                } else if (examSubmitted) {
+                    if (selected === q.correctIndex) {
+                        statusBadge = `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-md">✓ Đúng</span>`;
+                    } else {
+                        statusBadge = `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-1 rounded-md">✕ Sai (${isAnswered ? 'Chọn ' + optionLetters[selected] : 'Bỏ trống'})</span>`;
+                    }
+                }
+
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-lg bg-slate-900 text-white font-bold text-xs sm:text-sm">
+                                Câu ${index + 1} <span class="font-normal text-slate-300">(Question ${q.id})</span>
+                            </span>
+                            ${statusBadge}
+                        </div>
+
+                        <h4 class="text-base sm:text-lg font-semibold text-slate-900 mb-4">
+                            ${q.questionHtml}
+                        </h4>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${optionsHtml}
+                        </div>
+
+                        ${examSubmitted ? `
+                            <div class="mt-4 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-700 bg-slate-50 p-3 rounded-xl">
+                                <div><strong class="text-blue-700">🔑 Từ khóa:</strong> ${q.keywordsVi}</div>
+                                <div class="mt-1 text-slate-600"><strong>💡 Giải thích:</strong> ${q.explanationVi}</div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ============================================================================
+        // TIỆN ÍCH THÔNG BÁO TOAST & PHÍM TẮT BÀN PHÍM
+        // ============================================================================
+        let toastTimeout = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+
+        // Hỗ trợ bấm phím A, B, C, D hoặc Mũi tên Trái/Phải khi đang ở Tab Luyện từng câu
+        window.addEventListener('keydown', (e) => {
+            const quizTabVisible = !document.getElementById('tab-quiz').classList.contains('hidden');
+            if (!quizTabVisible || quizQueue.length === 0) return;
+
+            const currentQ = quizQueue[quizCurrentIndex];
+            const key = e.key.toUpperCase();
+            if (['A', 'B', 'C', 'D'].includes(key)) {
+                const idx = ['A', 'B', 'C', 'D'].indexOf(key);
+                if (idx < currentQ.options.length) {
+                    selectQuizAnswer(currentQ.id, idx);
+                }
+            } else if (e.key === 'ArrowRight') {
+                goToQuizIndex(quizCurrentIndex + 1);
+            } else if (e.key === 'ArrowLeft') {
+                goToQuizIndex(quizCurrentIndex - 1);
+            }
+        });
+
+        // Khởi chạy ứng dụng khi tải trang
+        window.onload = function() {
+            loadCustomAnswers();
+            renderStudyList();
+        };
+    </script>
+</body>
+</html>
